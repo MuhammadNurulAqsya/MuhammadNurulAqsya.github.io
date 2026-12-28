@@ -1,0 +1,245 @@
+/* ===== 1. Warna & font (ganti di sini, berubah di semua tempat) ===== */
+:root {
+  --bg: #f5f3ee;
+  --kartu: #ffffff;
+  --teks: #15191f;
+  --redup: #5a616d;
+  --garis: #dcd7cc;
+  --aksen: #d9480f;
+}
+
+/* ===== 2. Dasar ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--teks);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== 3. Navigasi ===== */
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--garis);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+nav a {
+  margin-left: 20px;
+  color: var(--redup);
+}
+
+nav a:hover {
+  color: var(--aksen);
+}
+
+/* ===== 4. Setiap bagian ===== */
+section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 5%;
+}
+
+h2 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+/* ===== 5. Bagian pembuka ===== */
+.hero h1 {
+  font-size: clamp(40px, 7vw, 72px);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  color: var(--aksen);
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: var(--redup);
+  font-size: 18px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 24px;
+  background: var(--aksen);
+  color: white;
+  border-radius: 8px;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+/* ===== 6. Kartu proyek ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+article {
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  padding: 24px;
+  transition: transform 0.2s;
+}
+
+article:hover {
+  transform: translateY(-4px);
+  border-color: var(--aksen);
+}
+
+article h3 {
+  margin-bottom: 8px;
+}
+
+article p {
+  color: var(--redup);
+}
+
+/* ===== 7. Kontak & footer ===== */
+#kontak a {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 10px 20px;
+  border: 1px solid var(--teks);
+  border-radius: 8px;
+}
+
+#kontak a:hover {
+  background: var(--teks);
+  color: var(--bg);
+}
+
+footer {
+  text-align: center;
+  padding: 32px;
+  color: var(--redup);
+  font-size: 14px;
+}
+/* ===== 8. Mode gelap: warna diganti saat data-theme="dark" ===== */
+[data-theme="dark"] {
+  --bg: #0f1215;
+  --kartu: #161a1f;
+  --teks: #ebe8e1;
+  --redup: #9aa0aa;
+  --garis: #2a3038;
+  --aksen: #ff7a33;
+}
+
+/* ===== 9. Tombol di navigasi ===== */
+header {
+  z-index: 10;
+}
+
+.aksi {
+  display: flex;
+  gap: 8px;
+}
+
+.aksi button {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  background: var(--kartu);
+  color: var(--teks);
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.aksi button:hover {
+  border-color: var(--aksen);
+}
+
+.menu-btn {
+  display: none; /* disembunyikan di laptop */
+}
+
+/* ===== 10. Bagian pembuka dengan foto ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--garis);
+}
+
+/* ===== 11. Tampilan HP (layar 700px ke bawah) ===== */
+@media (max-width: 700px) {
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 12px 5%;
+    background: var(--bg);
+    border-bottom: 1px solid var(--garis);
+  }
+
+  nav.terbuka {
+    display: flex;
+  }
+
+  nav a {
+    margin-left: 0;
+    padding: 12px 0;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .foto {
+    max-width: 280px;
+  }
+
+  section {
+    padding: 56px 5%;
+  }
+}

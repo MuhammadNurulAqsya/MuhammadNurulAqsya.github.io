@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Nurul Aqsya | Portofolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <header>
+    <a href="#" class="logo">Aqsya</a>
+
+    <!-- BARU: id="menu" supaya bisa dibuka/tutup di HP -->
+    <nav id="menu">
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+
+    <!-- BARU: tombol mode gelap dan tombol menu HP -->
+    <div class="aksi">
+      <button id="tombolTema" aria-label="Ganti tema">🌙</button>
+      <button id="tombolMenu" class="menu-btn" aria-label="Buka menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bagian pembuka -->
+    <section id="beranda" class="hero">
+      <!-- BARU: teks dibungkus div supaya bisa bersebelahan dengan foto -->
+      <div class="hero-teks">
+        <p class="eyebrow">Instrumentasi · Robotika · Sistem Kendali</p>
+        <h1>Muhammad Nurul Aqsya</h1>
+        <p>Mahasiswa Teknologi Rekayasa Instrumentasi dan Kontrol, UGM.</p>
+        <a href="#proyek" class="btn">Lihat proyek</a>
+      </div>
+
+      <!-- BARU: foto profil (otomatis disembunyikan kalau file belum ada) -->
+      <img src="assets/foto.jpg" alt="Foto Muhammad Nurul Aqsya" class="foto"
+           onerror="this.style.display='none'">
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang">
+      <h2>Tentang</h2>
+      <p>Tulis 2–3 kalimat tentang dirimu di sini.</p>
+    </section>
+
+    <!-- Proyek -->
+    <section id="proyek">
+      <h2>Proyek</h2>
+      <div class="grid">
+        <article>
+          <h3>Humanoid Soccer Robot</h3>
+          <p>Robot humanoid untuk kompetisi sepak bola.</p>
+        </article>
+
+        <article>
+          <h3>Alat Ukur Kualitas Tanah</h3>
+          <p>Membaca 7 parameter tanah secara langsung.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <a href="mailto:emailkamu@mail.ugm.ac.id">Email</a>
+      <a href="https://www.linkedin.com/in/username" target="_blank">LinkedIn</a>
+    </section>
+  </main>
+
+  <!-- BARU: tahun diisi otomatis oleh JavaScript -->
+  <footer>
+    <p>© <span id="tahun"></span> Muhammad Nurul Aqsya</p>
+  </footer>
+
+  <!-- BARU: menghubungkan JavaScript (taruh paling bawah) -->
+  <script src="script.js"></script>
+</body>
+</html>
