@@ -161,10 +161,14 @@ kartuPilih.forEach((kartu) => {
 });
 
 /* ---------- 6. Garis riwayat ---------- */
+// Setiap daftar riwayat (organisasi & pendidikan) punya garis sendiri
 function isiRiwayat() {
-  const q = $("riwayat").getBoundingClientRect();
-  const p = (window.innerHeight * 0.72 - q.top) / q.height;
-  $("riwayatIsi").style.transform = "scaleY(" + (kurangiGerak.matches ? 1 : Math.max(0, Math.min(1, p))) + ")";
+  document.querySelectorAll(".riwayat").forEach((daftar) => {
+    const q = daftar.getBoundingClientRect();
+    const p = (window.innerHeight * 0.72 - q.top) / q.height;
+    daftar.querySelector(".riwayat-isi").style.transform =
+      "scaleY(" + (kurangiGerak.matches ? 1 : Math.max(0, Math.min(1, p))) + ")";
+  });
 }
 document.addEventListener("scroll", isiRiwayat, { passive: true });
 window.addEventListener("resize", isiRiwayat);

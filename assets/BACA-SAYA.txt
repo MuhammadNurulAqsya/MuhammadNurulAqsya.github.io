@@ -1,11 +1,19 @@
 FOTO YANG DIPAKAI WEB INI
 -------------------------
-assets/potret.webp           -> potret bertepi sobekan kertas (sudah ada, dari desainmu)
-assets/kegiatan-1.jpg        -> foto kegiatan 1 (bagian Keahlian, potret/tegak)
-assets/kegiatan-2.jpg        -> foto kegiatan 2 (bagian Keahlian, agak tegak)
-assets/proyek/humanoid.jpg   -> foto robot humanoid (rasio 5:4)
-assets/proyek/tanah.jpg      -> foto alat ukur tanah (rasio 5:4)
+assets/potret.webp                 -> potret HD (sudah ada)
+assets/kegiatan-1.jpg              -> foto kegiatan 1 (bagian Keahlian, tegak)
+assets/kegiatan-2.jpg              -> foto kegiatan 2 (bagian Keahlian, agak tegak)
+
+Foto proyek (rasio 5:4, misal 1000x800 px), taruh di assets/proyek/ :
+  humanoid.jpg       -> Humanoid Soccer Robot
+  tissue.jpg         -> Otomasi Tissue Processing
+  konveyor.jpg       -> Sistem Konveyor Otomatis
+  line-follower.jpg  -> Line Follower Dual-Mode PID
+  servo-pid.jpg      -> Kendali Posisi Servo dengan PID Analog
+  tanah.jpg          -> Monitoring Kualitas Tanah 7 Parameter
+  spo2.jpg           -> Monitoring Detak Jantung & SpO2
+  smart-home.jpg     -> Smart Home Monitoring System
 
 Nama file harus sama persis (huruf kecil semua).
-Kalau fotonya belum ada, kotak biru/abu-abu dengan tulisan akan tampil sebagai pengganti.
+Kalau fotonya belum ada, kotak biru/abu-abu bertulisan akan tampil sebagai pengganti.
 Kompres foto di squoosh.app supaya tiap foto di bawah 300 KB.
