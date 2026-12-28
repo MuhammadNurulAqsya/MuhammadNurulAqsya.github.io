@@ -18,7 +18,8 @@
     } catch (e) {}
   </script>
 
-  <link rel="stylesheet" href="style.css">
+  <!-- ?v=... memaksa browser mengambil file terbaru. Naikkan angkanya setiap kali style.css diubah. -->
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="halaman">
@@ -131,7 +132,7 @@
         </h1>
         <div class="hero-intro naik d2">
           <p class="nama">Muhammad Nurul Aqsya</p>
-          <p>Mahasiswa Teknologi Rekayasa Instrumentasi dan Kontrol, Sekolah Vokasi, Universitas Gadjah Mada, yang memiliki ketertarikan besar pada pengembangan teknologi, khususnya instrumentasi, sistem kendali, otomasi, dan robotika. Aktif berorganisasi sebagai Sekretaris Jenderal HIMATRIK SV UGM dan Ketua Umum Micro Club SV UGM, serta menjadi bagian dari Divisi Elektronis Gadjah Mada Robotic Team (GMRT). Memiliki pengalaman dalam berbagai proyek rekayasa, mulai dari pengembangan robot, integrasi sistem elektronik, hingga perancangan sistem kendali. Berorientasi pada inovasi, kolaborasi, dan pengembangan solusi teknologi yang aplikatif.</p>
+          <p class="deskripsi">Mahasiswa Teknologi Rekayasa Instrumentasi dan Kontrol, Sekolah Vokasi UGM, yang menekuni instrumentasi, sistem kendali, otomasi, dan robotika. Sekretaris Jenderal HIMATRIK SV UGM, Ketua Umum Micro Club SV UGM, serta bagian dari Divisi Elektronis Gadjah Mada Robotic Team. Terbiasa mengubah ide menjadi sistem yang bekerja: dari robot dan rangkaian elektronik hingga sistem kendali yang aplikatif.</p>
         </div>
         <div class="tombol-baris naik d3">
           <a class="solid tombol-utama" href="#proyek">Lihat proyek</a>
@@ -188,66 +189,91 @@
          KEAHLIAN
          ============================================================ -->
     <section id="keahlian" class="keahlian">
-      <!-- Dua foto kegiatan bertepi kertas sobek.
-           Taruh fotomu di assets/kegiatan-1.jpg dan assets/kegiatan-2.jpg -->
-      <div class="kolase" data-muncul>
-        <div class="kertas-miring kiri">
-          <div class="kertas kt1">
-            <div class="slot slot-biru" style="aspect-ratio: 3 / 4.6">
-              <span>Foto kegiatan 1</span>
-              <img src="assets/kegiatan-1.jpg" alt="Foto kegiatan 1" onerror="this.remove()">
+      <div class="kepala-bagian">
+        <div class="kepala-kiri">
+          <p class="label-bagian" data-muncul>Bidang keahlian</p>
+          <h2 class="judul-sedang" data-muncul>Dari bacaan sensor sampai gerakan mesin</h2>
+        </div>
+        <p class="intro-bagian" data-muncul>Empat disiplin yang saling terhubung dan selalu hadir dalam setiap sistem yang saya bangun, dari membaca kondisi hingga menggerakkan mesin.</p>
+      </div>
+      <div class="keahlian-atas">
+        <!-- Dua foto kegiatan bertepi kertas sobek.
+             Taruh fotomu di assets/kegiatan-1.jpg dan assets/kegiatan-2.jpg -->
+        <div class="kolase" data-muncul>
+          <div class="kertas-miring kiri">
+            <div class="kertas kt1">
+              <div class="slot slot-biru" style="aspect-ratio: 3 / 4.6">
+                <span>Foto kegiatan 1</span>
+                <img src="assets/kegiatan-1.jpg" alt="Foto kegiatan 1" onerror="this.remove()">
+              </div>
+            </div>
+          </div>
+          <div class="kertas-miring kanan">
+            <div class="kertas kt2">
+              <div class="slot slot-abu" style="aspect-ratio: 3 / 3.9">
+                <span>Foto kegiatan 2</span>
+                <img src="assets/kegiatan-2.jpg" alt="Foto kegiatan 2" onerror="this.remove()">
+              </div>
             </div>
           </div>
         </div>
-        <div class="kertas-miring kanan">
-          <div class="kertas kt2">
-            <div class="slot slot-abu" style="aspect-ratio: 3 / 3.7">
-              <span>Foto kegiatan 2</span>
-              <img src="assets/kegiatan-2.jpg" alt="Foto kegiatan 2" onerror="this.remove()">
-            </div>
+
+        <div class="keahlian-teks">
+          <div class="bidang-grid" data-muncul>
+            <article class="bidang" style="--warna: var(--a1)">
+              <div class="bidang-atas">
+                <span class="bidang-ikon"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34a18 18 0 1 1 32 0"/><path d="M24 27l8-10"/><circle cx="24" cy="28" r="3"/><path d="M24 8v4M9 17l3 2M39 17l-3 2M14 41h20"/></svg></span>
+                <span class="bidang-no">01</span>
+              </div>
+              <h3>Instrumentasi</h3>
+              <p>Menerjemahkan besaran fisik menjadi data yang akurat dan dapat dipercaya, mulai dari pemilihan sensor hingga pengkondisian sinyal.</p>
+              <div class="bidang-tag"><span>Sensor</span><span>Akuisisi data</span><span>LabVIEW</span></div>
+            </article>
+            <article class="bidang" style="--warna: var(--a2)">
+              <div class="bidang-atas">
+                <span class="bidang-ikon"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="17" r="5"/><rect x="23" y="10" width="14" height="14" rx="3"/><path d="M2 17h4M16 17h7M37 17h9M42 17v20H11V22M8 27l3-5 3 5"/></svg></span>
+                <span class="bidang-no">02</span>
+              </div>
+              <h3>Sistem Kendali</h3>
+              <p>Merancang kontroler yang menjaga sistem tetap stabil, presisi, dan responsif, baik dengan PID analog maupun digital.</p>
+              <div class="bidang-tag"><span>PID</span><span>MATLAB</span><span>Proteus</span></div>
+            </article>
+            <article class="bidang" style="--warna: var(--a3)">
+              <div class="bidang-atas">
+                <span class="bidang-ikon"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="16" height="22" rx="3"/><path d="M10 12h8M10 17h8M10 22h4"/><path d="M4 38h40"/><circle cx="12" cy="38" r="4"/><circle cx="36" cy="38" r="4"/><rect x="28" y="22" width="10" height="10" rx="2"/><path d="M22 17h11v5"/></svg></span>
+                <span class="bidang-no">03</span>
+              </div>
+              <h3>Otomasi</h3>
+              <p>Membangun proses yang berjalan mandiri dengan logika PLC, antarmuka HMI, dan pemantauan real-time.</p>
+              <div class="bidang-tag"><span>PLC</span><span>SCADA &amp; HMI</span><span>CX-Programmer</span></div>
+            </article>
+            <article class="bidang" style="--warna: var(--a4)">
+              <div class="bidang-atas">
+                <span class="bidang-ikon"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h22M10 42l3-9h8l3 9"/><circle cx="17" cy="29" r="4"/><path d="M18.5 25L25 12M29 10l9 5"/><circle cx="26.5" cy="9" r="3.5"/><path d="M44 12l-6 3 1 7"/></svg></span>
+                <span class="bidang-no">04</span>
+              </div>
+              <h3>Robotika</h3>
+              <p>Menghidupkan keputusan kontroler menjadi gerak nyata yang presisi, dari robot kompetisi hingga sistem tertanam.</p>
+              <div class="bidang-tag"><span>Mikrokontroler</span><span>C++</span><span>Arduino</span></div>
+            </article>
           </div>
         </div>
       </div>
 
-      <div class="keahlian-teks">
-        <h2 class="judul-sedang" data-muncul>Dari bacaan sensor sampai gerakan mesin</h2>
-        <div class="pilihan" data-muncul>
-          <button type="button" class="pilih" style="--tepi: var(--a1), var(--a2)" aria-pressed="false">
-            <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style="stroke: var(--a1)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34a18 18 0 1 1 32 0"/><path d="M24 27l8-10"/><circle cx="24" cy="28" r="3"/><path d="M24 8v4M9 17l3 2M39 17l-3 2M14 41h20"/></svg>
-            <span><span class="pilih-judul">Instrumentasi</span><span class="pilih-teks">Membaca besaran fisik dengan sensor dan mengubahnya menjadi data yang bisa dipercaya.</span></span>
-          </button>
-          <button type="button" class="pilih" style="--tepi: var(--a2), var(--a1)" aria-pressed="true">
-            <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style="stroke: var(--a2)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="17" r="5"/><rect x="23" y="10" width="14" height="14" rx="3"/><path d="M2 17h4M16 17h7M37 17h9M42 17v20H11V22M8 27l3-5 3 5"/></svg>
-            <span><span class="pilih-judul">Sistem Kendali</span><span class="pilih-teks">Membandingkan bacaan dengan setpoint, lalu mengoreksi selisihnya sampai sistem stabil.</span></span>
-          </button>
-          <button type="button" class="pilih" style="--tepi: var(--a4), var(--a2)" aria-pressed="false">
-            <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style="stroke: var(--a4)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h22M10 42l3-9h8l3 9"/><circle cx="17" cy="29" r="4"/><path d="M18.5 25L25 12M29 10l9 5"/><circle cx="26.5" cy="9" r="3.5"/><path d="M44 12l-6 3 1 7"/></svg>
-            <span><span class="pilih-judul">Robotika</span><span class="pilih-teks">Menerjemahkan keputusan kontroler menjadi gerak yang presisi di dunia nyata.</span></span>
-          </button>
+      <!-- Panel keahlian lengkap -->
+      <div class="panel-skill" data-muncul>
+        <div class="panel-kolom">
+          <div class="panel-kepala"><span class="panel-ikon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Hard skill</h3><span class="jumlah">9</span></div>
+          <div class="chip-list"><span>Instrumentasi &amp; Sensor</span><span>Mikrokontroler &amp; IoT</span><span>PLC Programming</span><span>SCADA &amp; HMI</span><span>CAD &amp; Electrical Design</span><span>3D Modeling</span><span>Python</span><span>C++</span><span>Machine Learning</span></div>
         </div>
-        <!-- Daftar keahlian & software (dari CV) -->
-        <div class="daftar-skill" data-muncul>
-          <div class="skill-baris">
-            <span class="skill-judul">Hard skill</span>
-            <div class="tag-list">
-              <span>Instrumentasi &amp; Sensor</span><span>Mikrokontroler &amp; IoT</span><span>PLC Programming</span>
-              <span>SCADA &amp; HMI</span><span>CAD &amp; Electrical Design</span><span>3D Modeling</span>
-              <span>Python</span><span>C++</span><span>Machine Learning</span>
-            </div>
-          </div>
-          <div class="skill-baris">
-            <span class="skill-judul">Software</span>
-            <div class="tag-list">
-              <span>Arduino IDE</span><span>CX-Programmer</span><span>MATLAB</span><span>LabVIEW</span>
-              <span>Proteus</span><span>KiCad</span><span>Autodesk Inventor</span><span>Autodesk Fusion</span><span>Processing (Java)</span>
-            </div>
-          </div>
-          <div class="skill-baris">
-            <span class="skill-judul">Soft skill</span>
-            <div class="tag-list">
-              <span>Kerja sama tim</span><span>Komunikasi efektif</span><span>Disiplin</span><span>Inisiatif</span>
-            </div>
-          </div>
+        <div class="panel-kolom">
+          <div class="panel-kepala"><span class="panel-ikon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l2 2-2 2M12 13h4"/></svg></span><h3>Software</h3><span class="jumlah">9</span></div>
+          <div class="chip-list"><span>Arduino IDE</span><span>CX-Programmer</span><span>MATLAB</span><span>LabVIEW</span><span>Proteus</span><span>KiCad</span><span>Autodesk Inventor</span><span>Autodesk Fusion</span><span>Processing (Java)</span></div>
+        </div>
+        <div class="panel-kolom">
+          <div class="panel-kepala"><span class="panel-ikon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg></span><h3>Soft skill</h3><span class="jumlah">4</span></div>
+          <div class="chip-list"><span>Kerja sama tim</span><span>Komunikasi efektif</span><span>Disiplin</span><span>Inisiatif</span></div>
+          <p class="panel-catatan">Terasah lewat kepemimpinan di HIMATRIK, Micro Club, dan kerja tim teknis di GMRT.</p>
         </div>
       </div>
     </section>
@@ -256,121 +282,123 @@
          PROYEK
          ============================================================ -->
     <section id="proyek" class="proyek">
-      <h2 class="judul-besar" data-muncul>Proyek pilihan</h2>
+      <div class="kepala-bagian">
+        <h2 class="judul-besar" data-muncul>Proyek pilihan</h2>
+        <p class="intro-bagian" data-muncul>Dari laboratorium hingga arena kompetisi: delapan proyek yang menunjukkan bagaimana konsep di atas kertas saya wujudkan menjadi sistem yang benar-benar bekerja.</p>
+      </div>
       <div class="grid-proyek">
         <!-- Proyek 1. Foto: assets/proyek/humanoid.jpg -->
-        <article class="proj" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
+        <article class="proj unggulan" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
           <div class="bingkai">
-            <div class="slot slot-biru" style="aspect-ratio: 5 / 4">
+            <div class="slot slot-biru">
               <span>Foto Humanoid Soccer Robot</span>
               <img src="assets/proyek/humanoid.jpg" alt="Humanoid Soccer Robot" onerror="this.remove()">
             </div>
           </div>
-          <div class="proj-kepala">
-            <h3>Humanoid Soccer Robot</h3>
+          <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a2)"><span>Robotika</span><span>GMRT</span></div>
+            <h3>Humanoid Soccer Robot</h3>
+            <p class="proj-teks">Robot humanoid otonom untuk kompetisi sepak bola. Elektronika, sensor, aktuator, dan program dirangkai menjadi satu sistem utuh sehingga robot mampu berjalan, membaca situasi permainan, dan mengeksekusi aksi tanpa kendali manusia.</p>
           </div>
-          <p class="proj-teks">Merancang dan membangun robot sepak bola humanoid dengan mengintegrasikan elektronika, sensor, aktuator, dan pemrograman, sehingga robot dapat bergerak dan bermain secara otonom.</p>
         </article>
         <!-- Proyek 2. Foto: assets/proyek/tissue.jpg -->
         <article class="proj" data-muncul style="--g: #474c58; --tepi: var(--a3)">
           <div class="bingkai">
-            <div class="slot slot-abu" style="aspect-ratio: 5 / 4">
+            <div class="slot slot-abu">
               <span>Foto Otomasi Tissue Processing</span>
               <img src="assets/proyek/tissue.jpg" alt="Otomasi Tissue Processing" onerror="this.remove()">
             </div>
           </div>
-          <div class="proj-kepala">
-            <h3>Otomasi Tissue Processing</h3>
+          <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a4)"><span>Otomasi</span><span>PLC &amp; HMI</span></div>
+            <h3>Otomasi Tissue Processing</h3>
+            <p class="proj-teks">Mengotomatiskan preparasi sampel jaringan laboratorium dari tahap awal hingga siap diperiksa di mikroskop. Logika PLC (CX-Programmer) mengatur urutan proses, sementara antarmuka HMI menampilkan status sistem secara real-time.</p>
           </div>
-          <p class="proj-teks">Alat laboratorium otomatis yang memproses sampel jaringan melalui beberapa tahap preparasi hingga siap dipotong dan diperiksa di mikroskop. Memprogram PLC dengan CX-Programmer dan membuat antarmuka HMI untuk mengatur urutan proses serta memantau status sistem secara real-time.</p>
         </article>
         <!-- Proyek 3. Foto: assets/proyek/konveyor.jpg -->
         <article class="proj" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
           <div class="bingkai">
-            <div class="slot slot-biru" style="aspect-ratio: 5 / 4">
+            <div class="slot slot-biru">
               <span>Foto Sistem Konveyor Otomatis</span>
               <img src="assets/proyek/konveyor.jpg" alt="Sistem Konveyor Otomatis" onerror="this.remove()">
             </div>
           </div>
-          <div class="proj-kepala">
-            <h3>Sistem Konveyor Otomatis</h3>
+          <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a2)"><span>Otomasi</span><span>PLC</span></div>
+            <h3>Sistem Konveyor Otomatis</h3>
+            <p class="proj-teks">Konveyor yang bekerja mandiri: PLC membaca sinyal sensor dan menggerakkan motor pada waktu yang tepat, sehingga perpindahan objek berlangsung efisien tanpa campur tangan operator.</p>
           </div>
-          <p class="proj-teks">Konveyor otomatis yang memadukan motor, sensor, dan kontroler berbasis PLC untuk memindahkan objek secara efisien. Program PLC mengoordinasikan kerja motor dengan masukan sensor sehingga penanganan objek berjalan sepenuhnya otomatis.</p>
         </article>
         <!-- Proyek 4. Foto: assets/proyek/line-follower.jpg -->
         <article class="proj" data-muncul style="--g: #474c58; --tepi: var(--a3)">
           <div class="bingkai">
-            <div class="slot slot-abu" style="aspect-ratio: 5 / 4">
+            <div class="slot slot-abu">
               <span>Foto Line Follower Dual-Mode PID</span>
               <img src="assets/proyek/line-follower.jpg" alt="Line Follower Dual-Mode PID" onerror="this.remove()">
             </div>
           </div>
-          <div class="proj-kepala">
-            <h3>Line Follower Dual-Mode PID</h3>
+          <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a4)"><span>Robotika</span><span>Kendali PID</span></div>
+            <h3>Line Follower Dual-Mode PID</h3>
+            <p class="proj-teks">Satu robot, dua pendekatan kendali. Mode PID analog dan digital dirancang dan dibandingkan untuk menghasilkan pelacakan jalur yang stabil, presisi, dan responsif.</p>
           </div>
-          <p class="proj-teks">Robot pengikut garis dengan kendali PID analog dan digital, menghasilkan pelacakan jalur yang stabil, presisi, dan responsif.</p>
         </article>
         <!-- Proyek 5. Foto: assets/proyek/servo-pid.jpg -->
         <article class="proj" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
           <div class="bingkai">
-            <div class="slot slot-biru" style="aspect-ratio: 5 / 4">
+            <div class="slot slot-biru">
               <span>Foto Kendali Posisi Servo dengan PID Analog</span>
               <img src="assets/proyek/servo-pid.jpg" alt="Kendali Posisi Servo dengan PID Analog" onerror="this.remove()">
             </div>
           </div>
-          <div class="proj-kepala">
-            <h3>Kendali Posisi Servo dengan PID Analog</h3>
+          <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a2)"><span>Sistem Kendali</span><span>Analog</span></div>
+            <h3>Kendali Posisi Servo dengan PID Analog</h3>
+            <p class="proj-teks">Kontroler PID yang dibangun sepenuhnya dari rangkaian analog. Umpan balik galat diolah secara kontinu agar posisi motor servo mencapai target dengan gerak yang stabil dan responsif.</p>
           </div>
-          <p class="proj-teks">Kontroler PID analog yang mengatur posisi motor servo berdasarkan umpan balik galat, sehingga gerak motor stabil dan responsif.</p>
         </article>
         <!-- Proyek 6. Foto: assets/proyek/tanah.jpg -->
         <article class="proj" data-muncul style="--g: #474c58; --tepi: var(--a3)">
           <div class="bingkai">
-            <div class="slot slot-abu" style="aspect-ratio: 5 / 4">
+            <div class="slot slot-abu">
               <span>Foto Monitoring Kualitas Tanah 7 Parameter</span>
               <img src="assets/proyek/tanah.jpg" alt="Monitoring Kualitas Tanah 7 Parameter" onerror="this.remove()">
             </div>
           </div>
-          <div class="proj-kepala">
-            <h3>Monitoring Kualitas Tanah 7 Parameter</h3>
+          <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a4)"><span>Instrumentasi</span><span>7 parameter</span></div>
+            <h3>Monitoring Kualitas Tanah 7 Parameter</h3>
+            <p class="proj-teks">Satu alat untuk membaca tujuh parameter kualitas tanah secara real-time, memberikan gambaran cepat tentang kondisi dan tingkat kesuburan lahan langsung di lapangan.</p>
           </div>
-          <p class="proj-teks">Alat yang memantau tujuh parameter kualitas tanah secara real-time untuk menilai kondisi dan tingkat kesuburan tanah.</p>
         </article>
         <!-- Proyek 7. Foto: assets/proyek/spo2.jpg -->
         <article class="proj" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
           <div class="bingkai">
-            <div class="slot slot-biru" style="aspect-ratio: 5 / 4">
+            <div class="slot slot-biru">
               <span>Foto Monitoring Detak Jantung &amp; SpO₂</span>
               <img src="assets/proyek/spo2.jpg" alt="Monitoring Detak Jantung &amp; SpO₂" onerror="this.remove()">
             </div>
           </div>
-          <div class="proj-kepala">
-            <h3>Monitoring Detak Jantung &amp; SpO₂</h3>
+          <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a2)"><span>Instrumentasi</span><span>MAX30100</span></div>
+            <h3>Monitoring Detak Jantung &amp; SpO₂</h3>
+            <p class="proj-teks">Perangkat berbasis mikrokontroler dan sensor MAX30100 yang memantau detak jantung serta saturasi oksigen darah secara real-time dalam bentuk yang ringkas.</p>
           </div>
-          <p class="proj-teks">Perangkat berbasis mikrokontroler dengan sensor MAX30100 untuk memantau detak jantung dan saturasi oksigen darah secara real-time.</p>
         </article>
         <!-- Proyek 8. Foto: assets/proyek/smart-home.jpg -->
         <article class="proj" data-muncul style="--g: #474c58; --tepi: var(--a3)">
           <div class="bingkai">
-            <div class="slot slot-abu" style="aspect-ratio: 5 / 4">
+            <div class="slot slot-abu">
               <span>Foto Smart Home Monitoring System</span>
               <img src="assets/proyek/smart-home.jpg" alt="Smart Home Monitoring System" onerror="this.remove()">
             </div>
           </div>
-          <div class="proj-kepala">
-            <h3>Smart Home Monitoring System</h3>
+          <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a4)"><span>IoT</span><span>Mikrokontroler</span></div>
+            <h3>Smart Home Monitoring System</h3>
+            <p class="proj-teks">Sistem pemantauan rumah berbasis IoT yang merekam kondisi lingkungan melalui sensor dan menyajikan datanya secara real-time, sehingga penghuni dapat memantau rumah dari mana saja.</p>
           </div>
-          <p class="proj-teks">Sistem pemantauan rumah berbasis IoT yang memakai sensor dan mikrokontroler untuk melacak kondisi lingkungan dan menampilkan datanya secara real-time.</p>
         </article>
-
       </div>
     </section>
 
@@ -378,19 +406,28 @@
          PRESTASI
          ============================================================ -->
     <section id="prestasi" class="prestasi">
-      <h2 class="judul-sedang" data-muncul>Prestasi</h2>
+      <div class="kepala-bagian">
+        <h2 class="judul-sedang" data-muncul>Prestasi</h2>
+        <p class="intro-bagian" data-muncul>Dua tahun berturut-turut naik podium di kompetisi robot sumo tingkat nasional.</p>
+      </div>
       <div class="grid-prestasi">
         <article class="kartu-prestasi" data-muncul style="--tepi: var(--a1)">
-          <p class="peringkat">Juara 2</p>
+          <div class="prestasi-atas">
+            <p class="peringkat">Juara 2</p>
+            <span class="tahun-prestasi">2022</span>
+          </div>
           <h3>Kompetisi Robot Sumo 3 kg Tingkat Nasional</h3>
-          <p class="acara">Robotech #10 Electrical Shockwave · Universitas Muhammadiyah Yogyakarta · 2022</p>
-          <p>Merancang dan mengoperasikan robot sumo otonom 3 kg yang memadukan sensor, driver motor, dan pemrograman mikrokontroler untuk mendeteksi lawan dan menjalankan strategi dorong.</p>
+          <p class="acara">Robotech #10 Electrical Shockwave · Universitas Muhammadiyah Yogyakarta</p>
+          <p>Merancang dan mengoperasikan robot sumo otonom seberat 3 kg dari nol. Sensor pendeteksi lawan, driver motor, dan logika mikrokontroler dipadukan menjadi strategi dorong yang mampu membawa robot menembus babak final dan meraih posisi kedua nasional.</p>
         </article>
         <article class="kartu-prestasi" data-muncul style="--tepi: var(--a3)">
-          <p class="peringkat">Juara 3</p>
+          <div class="prestasi-atas">
+            <p class="peringkat">Juara 3</p>
+            <span class="tahun-prestasi">2023</span>
+          </div>
           <h3>Kompetisi Robot Sumo 3 kg Tingkat Nasional</h3>
-          <p class="acara">Robotech #11 Electrical Shockwave · Universitas Muhammadiyah Yogyakarta · 2023</p>
-          <p>Menyempurnakan program dan strategi pertandingan robot, sehingga respons deteksi lawan dan taktik dorong meningkat saat bersaing dengan tim dari seluruh Indonesia.</p>
+          <p class="acara">Robotech #11 Electrical Shockwave · Universitas Muhammadiyah Yogyakarta</p>
+          <p>Kembali ke arena dengan robot yang lebih matang. Program dan strategi pertandingan disempurnakan untuk mempercepat respons deteksi lawan dan mempertajam taktik dorong, hingga kembali meraih podium di antara tim-tim dari seluruh Indonesia.</p>
         </article>
       </div>
     </section>
@@ -400,18 +437,34 @@
          ============================================================ -->
     <section id="tentang" class="tentang">
       <div class="tentang-isi">
-        <div class="tentang-foto" data-muncul>
-          <svg aria-hidden="true" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".5">
-            <circle cx="205" cy="190" r="170" stroke-width="12" stroke-dasharray="1.5 16.3"/>
-            <circle cx="205" cy="190" r="186"/>
-            <path d="M0 420H60C84 420 92 330 122 330S156 382 186 374 230 362 400 364M0 364H400"/>
-          </svg>
-          <img src="assets/potret.webp" alt="Potret Muhammad Nurul Aqsya">
-        </div>
+        <!-- Kolom kiri menempel saat di-scroll (di laptop) -->
+        <aside class="tentang-samping">
+          <div class="tentang-foto" data-muncul>
+            <svg aria-hidden="true" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".5">
+              <circle cx="205" cy="190" r="170" stroke-width="12" stroke-dasharray="1.5 16.3"/>
+              <circle cx="205" cy="190" r="186"/>
+              <path d="M0 420H60C84 420 92 330 122 330S156 382 186 374 230 362 400 364M0 364H400"/>
+            </svg>
+            <img src="assets/potret.webp" alt="Potret Muhammad Nurul Aqsya">
+            <div class="foto-label">
+              <span class="titik-hidup" aria-hidden="true"></span>
+              Terbuka untuk magang &amp; kolaborasi
+            </div>
+          </div>
+          <!-- Angka sorotan -->
+          <div class="sorotan" data-muncul>
+            <div><strong>8</strong><span>Proyek rekayasa</span></div>
+            <div><strong>2</strong><span>Podium nasional</span></div>
+            <div><strong>3</strong><span>Peran aktif saat ini</span></div>
+            <div><strong>±50</strong><span>Anggota dipimpin</span></div>
+          </div>
+        </aside>
 
         <div class="tentang-teks">
+          <p class="label-bagian" data-muncul>Tentang saya</p>
           <h2 class="judul-sedang" data-muncul>Mengukur dulu, baru mengendalikan</h2>
-          <p class="paragraf" data-muncul>Saya tertarik pada titik temu antara sensor, kontroler, dan mesin. Dari alat ukur di tanah sampai robot di lapangan, cara berpikirnya sama: baca kondisinya, bandingkan dengan target, lalu perbaiki selisihnya.</p>
+          <p class="paragraf" data-muncul>Bagi saya, setiap sistem yang baik berangkat dari pengukuran yang jujur. Dari alat ukur yang ditancapkan di tanah hingga robot yang bertanding di arena, cara berpikirnya selalu sama: baca kondisinya, bandingkan dengan target, lalu koreksi selisihnya sampai stabil.</p>
+          <p class="paragraf" data-muncul>Prinsip itu juga saya bawa ke organisasi. Memimpin tim, menyelaraskan banyak divisi, dan memastikan setiap program sampai di tujuannya pada dasarnya adalah sistem kendali dalam bentuk lain.</p>
 
           <!-- Garis riwayat terisi saat di-scroll -->
           <div id="riwayat" class="riwayat-grup">
@@ -423,37 +476,37 @@
                 <span class="bulatan" style="border-color: var(--a1)" aria-hidden="true"></span>
                 <p class="tahun">2026/2027</p>
                 <h3>Sekretaris Jenderal HIMATRIK SV UGM</h3>
-                <p>Kabinet Ignitia Aksara. Memantau dan mengoordinasikan divisi, serta memimpin koordinasi musyawarah himpunan.</p>
+                <p>Kabinet Ignitia Aksara. Menjadi poros koordinasi antardivisi, memastikan setiap program kerja berjalan selaras, serta memimpin penyelenggaraan musyawarah himpunan.</p>
               </div>
               <div class="riwayat-item">
                 <span class="bulatan" style="border-color: var(--a2)" aria-hidden="true"></span>
                 <p class="tahun">November 2025 – sekarang</p>
                 <h3>Ketua Umum Micro Club SV UGM</h3>
-                <p>Memimpin sekitar 50 anggota dalam merencanakan dan menjalankan program kerja, membangun kolaborasi tim, dan mengambil keputusan strategis untuk setiap kegiatan.</p>
+                <p>Memimpin komunitas mikrokontroler dengan sekitar 50 anggota: menetapkan arah program, membangun kolaborasi lintas anggota, dan memastikan setiap kegiatan memberi dampak nyata.</p>
               </div>
               <div class="riwayat-item">
                 <span class="bulatan" style="border-color: var(--a2)" aria-hidden="true"></span>
                 <p class="tahun">September 2025 – sekarang</p>
                 <h3>Staff Divisi Elektronis, Gadjah Mada Robotic Team (GMRT)</h3>
-                <p>Merancang dan merakit sistem elektronika robot, mengintegrasikan wiring, sensor, dan aktuator, serta melakukan pengujian dan troubleshooting.</p>
+                <p>Merancang dan merakit sistem elektronika robot kompetisi, mengintegrasikan wiring, sensor, dan aktuator, serta melakukan pengujian dan troubleshooting hingga sistem siap bertanding.</p>
               </div>
               <div class="riwayat-item">
                 <span class="bulatan" style="border-color: var(--a3)" aria-hidden="true"></span>
                 <p class="tahun">Oktober 2024 – September 2025</p>
                 <h3>Staff Bidang Minat &amp; Bakat, PC IPM Wirobrajan</h3>
-                <p>Merancang dan menjalankan program pengembangan potensi dan kreativitas pelajar bersama berbagai pihak.</p>
+                <p>Merancang dan menjalankan program pengembangan minat dan bakat pelajar, berkolaborasi dengan berbagai pihak agar setiap kegiatan terlaksana dengan baik.</p>
               </div>
               <div class="riwayat-item">
                 <span class="bulatan" style="border-color: var(--a3)" aria-hidden="true"></span>
                 <p class="tahun">Januari 2024</p>
                 <h3>Ketua Divisi Perlengkapan, Konser Coretan Putih Abu #7</h3>
-                <p>Merencanakan kebutuhan perlengkapan, mengoordinasikan tim, dan memastikan kelayakan peralatan selama acara.</p>
+                <p>Memimpin tim perlengkapan untuk konser sekolah: merencanakan kebutuhan, mengatur distribusi peralatan, dan memastikan seluruhnya siap pakai di hari acara.</p>
               </div>
               <div class="riwayat-item">
                 <span class="bulatan" style="border-color: var(--a4)" aria-hidden="true"></span>
                 <p class="tahun">November 2022 – November 2023</p>
                 <h3>Wakil Ketua PR IPM SMA Muhammadiyah 3 Yogyakarta</h3>
-                <p>Mendampingi ketua dalam pengambilan keputusan, memantau program kerja, dan menjaga sinergi antaranggota.</p>
+                <p>Mendampingi ketua dalam pengambilan keputusan strategis, memantau pelaksanaan program kerja, dan menjaga soliditas antaranggota.</p>
               </div>
             </div>
 
@@ -465,13 +518,13 @@
                 <span class="bulatan" style="border-color: var(--a1)" aria-hidden="true"></span>
                 <p class="tahun">Juli 2024 – sekarang</p>
                 <h3>D4 Teknologi Rekayasa Instrumentasi dan Kontrol</h3>
-                <p>Sekolah Vokasi, Universitas Gadjah Mada. Mempelajari elektronika, sensor dan aktuator, sistem kendali, pemrograman, mikrokontroler, PLC, otomasi, serta akuisisi dan pengolahan data.</p>
+                <p>Sekolah Vokasi, Universitas Gadjah Mada. Mendalami elektronika, sensor dan aktuator, sistem kendali, pemrograman, mikrokontroler, PLC, otomasi, serta akuisisi dan pengolahan data.</p>
               </div>
               <div class="riwayat-item">
                 <span class="bulatan" style="border-color: var(--a3)" aria-hidden="true"></span>
                 <p class="tahun">Mei 2021 – Juni 2024</p>
                 <h3>SMA Muhammadiyah 3 Yogyakarta, MIPA</h3>
-                <p>Aktif di ekstrakurikuler robotika dan organisasi pelajar, serta meraih dua penghargaan kompetisi robotika tingkat nasional.</p>
+                <p>Tempat ketertarikan pada robotika bermula: aktif di ekstrakurikuler robotika dan organisasi pelajar, serta meraih dua penghargaan kompetisi robotika tingkat nasional.</p>
               </div>
             </div>
           </div>
@@ -505,6 +558,7 @@
 
     <div class="kontak-isi">
       <h2 class="judul-kontak" data-muncul>Mari buat sistem yang stabil</h2>
+      <p class="kontak-teks" data-muncul>Terbuka untuk magang, kolaborasi riset, dan proyek di bidang instrumentasi, otomasi, maupun robotika. Punya ide yang ingin diwujudkan? Mari berdiskusi.</p>
       <!-- GANTI link di bawah dengan milikmu -->
       <div class="kontak-tombol" data-muncul>
         <a class="solid tombol-email" href="mailto:muhammadnurulaqsya2006@mail.ugm.ac.id">Email</a>
@@ -530,6 +584,6 @@
   </footer>
 
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
