@@ -1,83 +1,365 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="tema terang">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muhammad Nurul Aqsya | Portofolio</title>
+  <title>Muhammad Nurul Aqsya | Instrumentasi, Kendali & Robotika</title>
+  <meta name="description" content="Portofolio Muhammad Nurul Aqsya, mahasiswa Teknologi Rekayasa Instrumentasi dan Kontrol UGM.">
+
+  <!-- Font: Poppins (judul) & Roboto (teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Pasang tema terakhir sebelum halaman tampil, supaya tidak berkedip -->
+  <script>
+    try {
+      if (localStorage.getItem("tema") === "gelap") document.documentElement.classList.remove("terang");
+    } catch (e) {}
+  </script>
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="halaman">
 
-  <!-- Navigasi -->
-  <header>
-    <a href="#" class="logo">Aqsya</a>
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <header id="atas" class="hero">
 
-    <!-- BARU: id="menu" supaya bisa dibuka/tutup di HP -->
-    <nav id="menu">
-      <a href="#tentang">Tentang</a>
-      <a href="#proyek">Proyek</a>
-      <a href="#kontak">Kontak</a>
+    <!-- Cahaya lembut di latar (bergerak pelan) -->
+    <div class="hero-aura" aria-hidden="true">
+      <div class="aura aura-besar" style="--c: var(--c5)"></div>
+      <div class="aura aura-h1" style="--c: var(--c1)"></div>
+      <div class="aura aura-h2" style="--c: var(--c2)"></div>
+      <div class="aura aura-h3" style="--c: var(--c3)"></div>
+      <div class="aura aura-h4" style="--c: var(--c4)"></div>
+    </div>
+
+    <!-- Diagram P&ID (FT, LIC, LT, PID, G(s)) dengan sinyal yang mengalir -->
+    <svg class="pid-diagram" aria-hidden="true" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMin slice">
+      <g transform="translate(420 46)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-10 206H146M194 206H300V150H352M352 178H320V206"/>
+        <path d="M146 186L194 226V186L146 226ZM170 206V172M150 172Q150 150 170 150T190 172Z"/>
+        <rect x="352" y="118" width="96" height="172" rx="20"/><path d="M352 204q16-9 32 0t32 0 32 0M372 226h56M380 244h40M352 262h96"/>
+        <circle cx="76" cy="122" r="25"/><path d="M51 122H101M76 147V206"/><circle cx="262" cy="104" r="25"/><path d="M237 104H287"/><circle cx="510" cy="150" r="25"/><path d="M448 150H485M448 268H620"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="1262" y="104" width="112" height="66" rx="12"/><rect x="1262" y="232" width="112" height="66" rx="12"/><circle cx="1318" cy="372" r="24"/>
+        <path d="M1301 355L1335 389M1335 355L1301 389M1318 348V298M1318 232V170M1374 137H1460M1410 137V372H1342M1318 440V396"/>
+      </g>
+      <g class="sinyal" fill="none" stroke-width="2.4" stroke-dasharray="4 11" stroke-linecap="round">
+        <path d="M521 168H588V150H657M930 171V150H707" style="stroke: var(--a1)"/>
+        <path d="M657 150H590V196" style="stroke: var(--a2)"/>
+        <path d="M1410 137V372H1342" style="stroke: var(--a4)"/>
+      </g>
+      <g fill="currentColor" font-family="Poppins, sans-serif" font-size="13" font-weight="500" text-anchor="middle">
+        <text x="496" y="162">FT</text><text x="496" y="184">102</text>
+        <text x="682" y="144">LIC</text><text x="682" y="166">101</text>
+        <text x="930" y="192">LT</text><text x="930" y="209">101</text>
+        <text x="1318" y="143" font-size="18">G(s)</text><text x="1318" y="271" font-size="18">PID</text>
+      </g>
+    </svg>
+
+    <!-- Jaring garis gelombang (path-nya dibuat oleh script.js) -->
+    <svg class="jaring" aria-hidden="true" viewBox="0 0 1440 620" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="gradJaring" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" style="stop-color: var(--a1)"/><stop offset=".62" style="stop-color: var(--a2)"/><stop offset="1" style="stop-color: var(--a4)"/>
+        </linearGradient>
+      </defs>
+      <path id="jaringPath" fill="none" stroke="url(#gradJaring)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+    </svg>
+
+    <!-- Navigasi -->
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#atas" class="logo">Aqsya</a>
+      <div class="menu">
+        <a href="#tentang">Tentang</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#riwayat">Riwayat</a>
+      </div>
+      <div class="nav-aksi">
+        <button type="button" id="tombolTema" class="tombol-ikon" aria-label="Ganti ke mode gelap">
+          <!-- ikon matahari (tampil di mode gelap) -->
+          <svg class="ikon-matahari" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+          <!-- ikon bulan (tampil di mode terang) -->
+          <svg class="ikon-bulan" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        </button>
+        <a class="ghost tombol-nav" href="#kontak">Hubungi saya</a>
+      </div>
     </nav>
 
-    <!-- BARU: tombol mode gelap dan tombol menu HP -->
-    <div class="aksi">
-      <button id="tombolTema" aria-label="Ganti tema">🌙</button>
-      <button id="tombolMenu" class="menu-btn" aria-label="Buka menu">☰</button>
+    <!-- Foto + cincin progres + kartu status -->
+    <div class="foto">
+      <svg class="cincin" aria-hidden="true" viewBox="0 0 620 620">
+        <defs>
+          <linearGradient id="gradCincin" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" style="stop-color: var(--a1)"/><stop offset=".55" style="stop-color: var(--a2)"/><stop offset="1" style="stop-color: var(--a4)"/>
+          </linearGradient>
+        </defs>
+        <circle class="cincin-putar" cx="335" cy="262" r="286" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 13" opacity=".35"/>
+        <path d="M137.9 459.1A278.7 278.7 0 1 1 532.1 459.1" transform="translate(335 262) scale(.88) translate(-335 -262)" fill="none" stroke="currentColor" stroke-width="12" style="opacity: var(--dim)"/>
+        <!-- busur yang panjangnya mengikuti nilai PV -->
+        <path id="busur" d="M137.9 459.1A278.7 278.7 0 1 1 532.1 459.1" transform="translate(335 262) scale(.88) translate(-335 -262)" pathLength="100" fill="none" stroke="url(#gradCincin)" stroke-width="12" stroke-linecap="round" stroke-dasharray="62 200"/>
+        <circle cx="335" cy="262" r="220" fill="none" stroke="currentColor" stroke-width="14" stroke-dasharray="1.5 21.54" opacity=".3"/>
+      </svg>
+
+      <!-- Foto ikut bergerak sedikit mengikuti mouse -->
+      <div id="fotoGerak" class="foto-gerak">
+        <img src="assets/potret.webp" alt="Potret Muhammad Nurul Aqsya dengan tepi sobekan kertas">
+      </div>
+
+      <div class="kartu-status status-loop">
+        <p class="kecil">Status loop</p>
+        <p class="nilai"><span id="titikStatus" class="titik" aria-hidden="true"></span><span id="teksStatus">Stabil</span></p>
+      </div>
+      <div class="kartu-status status-galat">
+        <p class="kecil">Galat (SP − PV)</p>
+        <p class="nilai besar"><span id="teksGalat">0,0</span>%</p>
+      </div>
+    </div>
+
+    <!-- Teks hero -->
+    <div class="hero-isi">
+      <div class="kolom">
+        <h1>
+          <span class="naik">Ukur</span>
+          <span class="naik d1"><span class="garis-tepi">Kendalikan</span></span>
+          <span class="naik d2">Gerakkan</span>
+        </h1>
+        <div class="hero-intro naik d3">
+          <p class="nama">Muhammad Nurul Aqsya</p>
+          <p>Mahasiswa Teknologi Rekayasa Instrumentasi dan Kontrol UGM. Saya membuat alat yang membaca kondisi nyata lalu bertindak tepat.</p>
+        </div>
+        <div class="tombol-baris naik d4">
+          <a class="solid tombol-utama" href="#proyek">Lihat proyek</a>
+          <a class="ghost tombol-kedua" href="#riwayat">Riwayat</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafik respons sistem (bisa ditarik dengan mouse) -->
+    <div class="grafik-wrap">
+      <div id="grafik" class="grafik">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" role="img" aria-label="Kurva respons sistem yang mengejar setpoint">
+          <defs>
+            <linearGradient id="gradGaris" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1220" y2="0">
+              <stop offset="0" style="stop-color: var(--a3)"/><stop offset=".4" style="stop-color: var(--a2)"/><stop offset=".78" style="stop-color: var(--a1)"/><stop offset="1" style="stop-color: var(--a4)"/>
+            </linearGradient>
+            <linearGradient id="gradIsi" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color: var(--a2)" stop-opacity=".3"/><stop offset="1" style="stop-color: var(--a1)" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path id="kurvaArea" fill="url(#gradIsi)"/>
+          <path id="kurvaSP" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="9 8" vector-effect="non-scaling-stroke"/>
+          <path id="kurvaGlow" fill="none" stroke="url(#gradGaris)" stroke-opacity=".2" stroke-width="18" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <path id="kurvaPV" fill="none" stroke="url(#gradGaris)" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <!-- Titik pena di ujung kurva -->
+        <div id="pena" class="pena">
+          <span class="pena-denyut"></span>
+          <span class="pena-titik"></span>
+        </div>
+      </div>
+
+      <div class="kontrol-wrap">
+        <div class="kontrol">
+          <label for="setpoint">Geser setpoint</label>
+          <input id="setpoint" type="range" min="10" max="90" value="62">
+          <div class="angka">
+            <span><span class="satuan">SP</span> <span id="teksSP">62,0</span>%</span>
+            <span><span class="satuan">PV</span> <span id="teksPV">62,0</span>%</span>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- Bagian pembuka -->
-    <section id="beranda" class="hero">
-      <!-- BARU: teks dibungkus div supaya bisa bersebelahan dengan foto -->
-      <div class="hero-teks">
-        <p class="eyebrow">Instrumentasi · Robotika · Sistem Kendali</p>
-        <h1>Muhammad Nurul Aqsya</h1>
-        <p>Mahasiswa Teknologi Rekayasa Instrumentasi dan Kontrol, UGM.</p>
-        <a href="#proyek" class="btn">Lihat proyek</a>
+  <main class="utama">
+    <div class="utama-aura" aria-hidden="true">
+      <div class="aura aura-m1" style="--c: var(--c1)"></div>
+      <div class="aura aura-m2" style="--c: var(--c2)"></div>
+      <div class="aura aura-m3" style="--c: var(--c3)"></div>
+    </div>
+
+    <!-- ============================================================
+         KEAHLIAN
+         ============================================================ -->
+    <section id="keahlian" class="keahlian">
+      <!-- Dua foto kegiatan bertepi kertas sobek.
+           Taruh fotomu di assets/kegiatan-1.jpg dan assets/kegiatan-2.jpg -->
+      <div class="kolase" data-muncul>
+        <div class="kertas-miring kiri">
+          <div class="kertas kt1">
+            <div class="slot slot-biru" style="aspect-ratio: 3 / 4.6">
+              <span>Foto kegiatan 1</span>
+              <img src="assets/kegiatan-1.jpg" alt="Foto kegiatan 1" onerror="this.remove()">
+            </div>
+          </div>
+        </div>
+        <div class="kertas-miring kanan">
+          <div class="kertas kt2">
+            <div class="slot slot-abu" style="aspect-ratio: 3 / 3.7">
+              <span>Foto kegiatan 2</span>
+              <img src="assets/kegiatan-2.jpg" alt="Foto kegiatan 2" onerror="this.remove()">
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- BARU: foto profil (otomatis disembunyikan kalau file belum ada) -->
-      <img src="assets/foto.jpg" alt="Foto Muhammad Nurul Aqsya" class="foto"
-           onerror="this.style.display='none'">
-    </section>
-
-    <!-- Tentang -->
-    <section id="tentang">
-      <h2>Tentang</h2>
-      <p>Tulis 2–3 kalimat tentang dirimu di sini.</p>
-    </section>
-
-    <!-- Proyek -->
-    <section id="proyek">
-      <h2>Proyek</h2>
-      <div class="grid">
-        <article>
-          <h3>Humanoid Soccer Robot</h3>
-          <p>Robot humanoid untuk kompetisi sepak bola.</p>
-        </article>
-
-        <article>
-          <h3>Alat Ukur Kualitas Tanah</h3>
-          <p>Membaca 7 parameter tanah secara langsung.</p>
-        </article>
+      <div class="keahlian-teks">
+        <h2 class="judul-sedang" data-muncul>Dari bacaan sensor sampai gerakan mesin</h2>
+        <div class="pilihan" data-muncul>
+          <button type="button" class="pilih" style="--tepi: var(--a1), var(--a2)" aria-pressed="false">
+            <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style="stroke: var(--a1)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34a18 18 0 1 1 32 0"/><path d="M24 27l8-10"/><circle cx="24" cy="28" r="3"/><path d="M24 8v4M9 17l3 2M39 17l-3 2M14 41h20"/></svg>
+            <span><span class="pilih-judul">Instrumentasi</span><span class="pilih-teks">Membaca besaran fisik dengan sensor dan mengubahnya menjadi data yang bisa dipercaya.</span></span>
+          </button>
+          <button type="button" class="pilih" style="--tepi: var(--a2), var(--a1)" aria-pressed="true">
+            <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style="stroke: var(--a2)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="17" r="5"/><rect x="23" y="10" width="14" height="14" rx="3"/><path d="M2 17h4M16 17h7M37 17h9M42 17v20H11V22M8 27l3-5 3 5"/></svg>
+            <span><span class="pilih-judul">Sistem Kendali</span><span class="pilih-teks">Membandingkan bacaan dengan setpoint, lalu mengoreksi selisihnya sampai sistem stabil.</span></span>
+          </button>
+          <button type="button" class="pilih" style="--tepi: var(--a4), var(--a2)" aria-pressed="false">
+            <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true" style="stroke: var(--a4)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h22M10 42l3-9h8l3 9"/><circle cx="17" cy="29" r="4"/><path d="M18.5 25L25 12M29 10l9 5"/><circle cx="26.5" cy="9" r="3.5"/><path d="M44 12l-6 3 1 7"/></svg>
+            <span><span class="pilih-judul">Robotika</span><span class="pilih-teks">Menerjemahkan keputusan kontroler menjadi gerak yang presisi di dunia nyata.</span></span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Kontak -->
-    <section id="kontak">
-      <h2>Kontak</h2>
-      <a href="mailto:emailkamu@mail.ugm.ac.id">Email</a>
-      <a href="https://www.linkedin.com/in/username" target="_blank">LinkedIn</a>
+    <!-- ============================================================
+         PROYEK
+         ============================================================ -->
+    <section id="proyek" class="proyek">
+      <h2 class="judul-besar" data-muncul>Proyek pilihan</h2>
+      <div class="grid-proyek">
+
+        <!-- Proyek 1. Foto: assets/proyek/humanoid.jpg -->
+        <article class="proj" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
+          <div class="bingkai">
+            <div class="slot slot-biru" style="aspect-ratio: 5 / 4">
+              <span>Foto robot humanoid</span>
+              <img src="assets/proyek/humanoid.jpg" alt="Humanoid Soccer Robot" onerror="this.remove()">
+            </div>
+          </div>
+          <div class="proj-kepala">
+            <h3>Humanoid Soccer Robot</h3>
+            <div class="label" style="--warna-label: var(--a2)"><span>Robotika</span><span>Kompetisi</span></div>
+          </div>
+          <p class="proj-teks">Robot humanoid untuk kompetisi sepak bola.</p>
+        </article>
+
+        <!-- Proyek 2. Foto: assets/proyek/tanah.jpg -->
+        <article class="proj" data-muncul style="--g: #474c58; --tepi: var(--a3)">
+          <div class="bingkai">
+            <div class="slot slot-abu" style="aspect-ratio: 5 / 4">
+              <span>Foto alat ukur tanah</span>
+              <img src="assets/proyek/tanah.jpg" alt="Alat Ukur Kualitas Tanah" onerror="this.remove()">
+            </div>
+          </div>
+          <div class="proj-kepala">
+            <h3>Alat Ukur Kualitas Tanah</h3>
+            <div class="label" style="--warna-label: var(--a4)"><span>Instrumentasi</span><span>7 parameter</span></div>
+          </div>
+          <p class="proj-teks">Membaca 7 parameter tanah secara langsung.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TENTANG & RIWAYAT
+         ============================================================ -->
+    <section id="tentang" class="tentang">
+      <div class="tentang-isi">
+        <div class="tentang-foto" data-muncul>
+          <svg aria-hidden="true" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".5">
+            <circle cx="205" cy="190" r="170" stroke-width="12" stroke-dasharray="1.5 16.3"/>
+            <circle cx="205" cy="190" r="186"/>
+            <path d="M0 420H60C84 420 92 330 122 330S156 382 186 374 230 362 400 364M0 364H400"/>
+          </svg>
+          <img src="assets/potret.webp" alt="Potret Muhammad Nurul Aqsya">
+        </div>
+
+        <div class="tentang-teks">
+          <h2 class="judul-sedang" data-muncul>Mengukur dulu, baru mengendalikan</h2>
+          <p class="paragraf" data-muncul>Saya tertarik pada titik temu antara sensor, kontroler, dan mesin. Dari alat ukur di tanah sampai robot di lapangan, cara berpikirnya sama: baca kondisinya, bandingkan dengan target, lalu perbaiki selisihnya.</p>
+
+          <!-- Garis riwayat terisi saat di-scroll -->
+          <div id="riwayat" class="riwayat">
+            <div class="riwayat-rel" aria-hidden="true"></div>
+            <div id="riwayatIsi" class="riwayat-isi" aria-hidden="true"></div>
+
+            <div class="riwayat-item">
+              <span class="bulatan" style="border-color: var(--a1)" aria-hidden="true"></span>
+              <p class="tahun">2026/2027</p>
+              <h3>Sekretaris Jenderal HIMATRIK</h3>
+              <p>Kabinet Ignitia Aksara. Memantau dan mengoordinasikan divisi, serta memimpin koordinasi musyawarah himpunan.</p>
+            </div>
+            <div class="riwayat-item">
+              <span class="bulatan" style="border-color: var(--a2)" aria-hidden="true"></span>
+              <p class="tahun">2024 sampai sekarang</p>
+              <h3>Teknologi Rekayasa Instrumentasi dan Kontrol</h3>
+              <p>Sekolah Vokasi, Universitas Gadjah Mada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <!-- BARU: tahun diisi otomatis oleh JavaScript -->
-  <footer>
-    <p>© <span id="tahun"></span> Muhammad Nurul Aqsya</p>
+  <!-- ============================================================
+       KONTAK (FOOTER)
+       ============================================================ -->
+  <footer id="kontak" class="kontak">
+    <!-- Tepi atas seperti kertas sobek -->
+    <svg class="tepi-sobek" aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0 0L0 40.9L16 42.4L32 41.8L48 40.4L64 39.4L80 47.3L96 45.9L112 42.4L128 46.2L144 44.5L160 42.2L176 45.8L192 38.7L208 46.1L224 47.0L240 47.2L256 43.7L272 44.9L288 44.2L304 38.2L320 46.8L336 43.1L352 42.4L368 42.1L384 45.9L400 47.0L416 48.9L432 42.7L448 48.8L464 47.0L480 43.4L496 46.4L512 38.7L528 48.8L544 40.9L560 40.3L576 42.6L592 43.9L608 41.6L624 44.1L640 49.0L656 45.7L672 39.0L688 41.4L704 39.8L720 42.1L736 40.9L752 43.8L768 45.9L784 42.8L800 44.8L816 44.2L832 47.0L848 43.6L864 39.6L880 47.4L896 40.8L912 42.7L928 39.3L944 41.8L960 44.0L976 43.8L992 46.1L1008 36.3L1024 47.1L1040 40.5L1056 42.9L1072 40.8L1088 42.3L1104 40.5L1120 42.9L1136 44.9L1152 39.8L1168 44.3L1184 39.8L1200 42.6L1216 40.5L1232 45.7L1248 44.4L1264 42.3L1280 46.2L1296 38.5L1312 41.6L1328 47.6L1344 39.0L1360 46.5L1376 44.9L1392 38.5L1408 44.4L1424 41.2L1440 41.8L1440 0Z" fill="#1e2642" opacity=".22"/>
+      <path d="M0 0L0 39.4L16 42.0L32 41.4L48 32.6L64 41.8L80 38.5L96 35.4L112 37.8L128 31.1L144 37.3L160 37.6L176 37.7L192 36.0L208 34.5L224 32.8L240 43.4L256 37.6L272 38.3L288 36.7L304 41.2L320 39.5L336 33.9L352 31.5L368 35.8L384 33.5L400 34.5L416 39.8L432 35.2L448 36.4L464 38.7L480 41.1L496 34.2L512 36.2L528 30.1L544 36.6L560 35.6L576 43.3L592 34.8L608 38.7L624 34.8L640 41.6L656 35.2L672 32.5L688 40.3L704 37.9L720 36.4L736 33.6L752 31.3L768 41.4L784 31.5L800 41.6L816 34.7L832 39.6L848 36.2L864 35.2L880 32.8L896 38.1L912 41.5L928 39.7L944 33.1L960 35.7L976 34.9L992 43.4L1008 41.0L1024 38.1L1040 35.7L1056 34.2L1072 38.5L1088 41.8L1104 36.1L1120 32.1L1136 41.5L1152 37.3L1168 40.5L1184 39.9L1200 36.9L1216 35.0L1232 40.5L1248 37.6L1264 38.8L1280 32.9L1296 35.7L1312 38.4L1328 39.9L1344 36.4L1360 40.9L1376 37.5L1392 41.3L1408 43.8L1424 37.3L1440 35.8L1440 0Z" style="fill: var(--paper2)"/>
+      <path d="M0 0L0 35.1L16 37.5L32 36.9L48 29.1L64 37.3L80 34.4L96 31.5L112 33.7L128 27.7L144 33.2L160 33.5L176 33.6L192 32.1L208 30.8L224 29.3L240 38.6L256 33.5L272 34.2L288 32.8L304 36.8L320 35.2L336 30.3L352 28.1L368 31.9L384 29.9L400 30.8L416 35.5L432 31.4L448 32.5L464 34.5L480 36.7L496 30.5L512 32.3L528 26.9L544 32.6L560 31.8L576 38.6L592 31.1L608 34.5L624 31.1L640 37.1L656 31.4L672 29.0L688 35.9L704 33.8L720 32.5L736 30.0L752 27.9L768 36.9L784 28.1L800 37.1L816 31.0L832 35.3L848 32.3L864 31.4L880 29.2L896 33.9L912 37.0L928 35.4L944 29.5L960 31.8L976 31.1L992 38.7L1008 36.6L1024 34.0L1040 31.8L1056 30.5L1072 34.4L1088 37.3L1104 32.2L1120 28.6L1136 37.0L1152 33.3L1168 36.1L1184 35.6L1200 32.9L1216 31.2L1232 36.1L1248 33.5L1264 34.6L1280 29.3L1296 31.8L1312 34.2L1328 35.6L1344 32.5L1360 36.5L1376 33.4L1392 36.9L1408 39.0L1424 33.3L1440 31.9L1440 0Z" style="fill: var(--paper)"/>
+      <path d="M0 0L0 17.1L16 16.9L32 14.1L48 19.2L64 19.0L80 13.7L96 19.4L112 18.2L128 14.0L144 20.1L160 20.0L176 18.3L192 13.8L208 20.5L224 15.4L240 14.7L256 17.7L272 17.5L288 18.9L304 17.0L320 13.8L336 19.4L352 17.0L368 20.5L384 13.3L400 14.9L416 12.1L432 20.0L448 16.9L464 17.2L480 17.1L496 21.1L512 14.7L528 17.2L544 18.5L560 20.2L576 21.8L592 16.4L608 13.7L624 19.8L640 18.2L656 18.5L672 18.4L688 19.6L704 16.3L720 19.6L736 16.1L752 16.7L768 15.3L784 16.2L800 15.6L816 20.4L832 18.5L848 19.5L864 18.1L880 16.6L896 20.3L912 17.8L928 19.6L944 16.7L960 17.5L976 22.4L992 12.0L1008 15.1L1024 21.1L1040 15.1L1056 16.8L1072 15.0L1088 17.5L1104 18.6L1120 19.6L1136 19.5L1152 21.0L1168 21.0L1184 12.6L1200 16.7L1216 17.0L1232 18.9L1248 12.5L1264 17.9L1280 15.5L1296 20.0L1312 20.4L1328 16.6L1344 21.3L1360 18.4L1376 19.2L1392 19.3L1408 17.5L1424 17.9L1440 19.4L1440 0Z" style="fill: var(--band)"/>
+    </svg>
+
+    <div class="aura bara" style="--c: var(--c3)" aria-hidden="true"></div>
+
+    <!-- Diagram blok kendali -->
+    <svg class="dia" aria-hidden="true" viewBox="0 0 1440 460" preserveAspectRatio="xMaxYMin slice" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M850 190H906M954 190H1010M1150 190H1210M1340 190H1450M1394 190V330H930V214"/>
+      <circle cx="930" cy="190" r="24"/><path d="M913 173L947 207M947 173L913 207"/>
+      <rect x="1010" y="146" width="140" height="88" rx="12"/><rect x="1210" y="146" width="130" height="88" rx="12"/>
+      <path class="sinyal" d="M1394 190V330H930V214" stroke-width="3" stroke-dasharray="4 11" stroke-linecap="round"/>
+      <g fill="currentColor" stroke="none" font-family="Poppins, sans-serif" font-weight="500" font-size="22" text-anchor="middle"><text x="1080" y="198">PID</text><text x="1275" y="198">G(s)</text></g>
+    </svg>
+
+    <div class="kontak-isi">
+      <h2 class="judul-kontak" data-muncul>Mari buat sistem yang stabil</h2>
+      <!-- GANTI link di bawah dengan milikmu -->
+      <div class="kontak-tombol" data-muncul>
+        <a class="solid tombol-email" href="mailto:muhammadnurulaqsya2006@mail.ugm.ac.id">Email</a>
+        <a class="tombol-sosial" href="https://www.linkedin.com/in/muhammad-nurul-aqsya-48a2aa364/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="tombol-sosial" href="https://github.com/MuhammadNurulAqsya" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <!-- Kurva yang meredam menuju setpoint (path-nya dibuat oleh script.js) -->
+    <div class="kurva-akhir" aria-hidden="true">
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+        <path d="M0 100H1440" stroke="currentColor" stroke-width="2" stroke-dasharray="9 8" vector-effect="non-scaling-stroke"/>
+        <path class="kurva-redam" fill="none" style="stroke: var(--kk)" stroke-opacity=".25" stroke-width="18" vector-effect="non-scaling-stroke"/>
+        <path class="kurva-redam" fill="none" style="stroke: var(--kk)" stroke-width="5" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="pena pena-akhir">
+        <span class="pena-denyut"></span>
+        <span class="pena-titik"></span>
+      </div>
+    </div>
+
+    <p class="hak-cipta">© <span id="tahun">2026</span> Muhammad Nurul Aqsya</p>
   </footer>
 
-  <!-- BARU: menghubungkan JavaScript (taruh paling bawah) -->
-  <script src="script.js"></script>
+</div>
+<script src="script.js"></script>
 </body>
 </html>

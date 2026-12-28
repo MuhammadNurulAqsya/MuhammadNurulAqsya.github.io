@@ -1,0 +1,11 @@
+FOTO YANG DIPAKAI WEB INI
+-------------------------
+assets/potret.webp           -> potret bertepi sobekan kertas (sudah ada, dari desainmu)
+assets/kegiatan-1.jpg        -> foto kegiatan 1 (bagian Keahlian, potret/tegak)
+assets/kegiatan-2.jpg        -> foto kegiatan 2 (bagian Keahlian, agak tegak)
+assets/proyek/humanoid.jpg   -> foto robot humanoid (rasio 5:4)
+assets/proyek/tanah.jpg      -> foto alat ukur tanah (rasio 5:4)
+
+Nama file harus sama persis (huruf kecil semua).
+Kalau fotonya belum ada, kotak biru/abu-abu dengan tulisan akan tampil sebagai pengganti.
+Kompres foto di squoosh.app supaya tiap foto di bawah 300 KB.
