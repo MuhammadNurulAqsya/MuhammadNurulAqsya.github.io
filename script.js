@@ -15,10 +15,22 @@ const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+/* Kamus kecil untuk teks yang dibuat oleh script (lihat bagian 11 untuk cara kerjanya) */
+const KAMUS = {
+  id: { stabil: "Stabil", mengejar: "Mengejar setpoint", foto: "foto", fotoMenyusul: "Foto menyusul",
+        tema: ["Ganti ke mode gelap", "Ganti ke mode terang"], judul: "Muhammad Nurul Aqsya | Student Portofolio" },
+  en: { stabil: "Stable", mengejar: "Tracking setpoint", foto: "photo", fotoMenyusul: "Photo coming soon",
+        tema: ["Switch to dark mode", "Switch to light mode"], judul: "Muhammad Nurul Aqsya | Student Portfolio" },
+};
+let bahasa = "id";
+try { if (localStorage.getItem("bahasa") === "en") bahasa = "en"; } catch (e) {}
+function teks(kunci) { return KAMUS[bahasa][kunci]; }
+
 /* ---------- 1. Tema ---------- */
 function perbaruiLabelTema() {
   const terang = root.classList.contains("terang");
-  $("tombolTema").setAttribute("aria-label", terang ? "Ganti ke mode gelap" : "Ganti ke mode terang");
+  const label = KAMUS[bahasa].tema;
+  $("tombolTema").setAttribute("aria-label", terang ? label[0] : label[1]);
 }
 
 $("tombolTema").addEventListener("click", () => {
@@ -70,7 +82,7 @@ function gambar() {
   const galat = sim.sp - sim.pv;
   const stabil = Math.abs(galat) < 1.5 && Math.abs(sim.v) < 4;
   $("teksGalat").textContent = Math.abs(galat) < 0.05 ? "0,0" : koma(galat).replace("-", "\u2212");
-  $("teksStatus").textContent = stabil ? "Stabil" : "Mengejar setpoint";
+  $("teksStatus").textContent = teks(stabil ? "stabil" : "mengejar");
   $("titikStatus").style.background = stabil ? "var(--a1)" : "var(--a4)";
   $("teksPV").textContent = koma(sim.pv);
 }
@@ -232,43 +244,71 @@ function perbaruiGaleri() {
   $("galeriKanan").disabled = i >= jumlahFoto - 1;
 }
 
-function bukaProyek(kartu) {
-  const foto = kartu.dataset.foto ? kartu.dataset.foto.split(",") : [];
-  const judul = kartu.querySelector("h3").textContent;
+// Fungsi umum: dipakai kartu proyek & tombol sertifikat
+function bukaDetail({ foto, judul, labelHTML = "", labelStyle = "", deskripsi = "", lebar = false, slotKelas = "slot-biru", mulai = 0 }) {
   jumlahFoto = foto.length;
+  const kotak = modal.querySelector(".modal-kotak");
+  kotak.classList.toggle("lebar", lebar);
 
-  // isi galeri
   geser.innerHTML = foto.length
-    ? foto.map((src, n) => `<img src="${src}" alt="${judul} (foto ${n + 1})">`).join("")
-    : `<div class="slot ${kartu.querySelector(".slot").classList[1]}"><span>Foto menyusul</span></div>`;
+    ? foto.map((src, n) => `<img src="${src}" alt="${judul} (${teks("foto")} ${n + 1})">`).join("")
+    : `<div class="slot ${slotKelas}"><span>${teks("fotoMenyusul")}</span></div>`;
   titik.innerHTML = foto.length > 1
-    ? foto.map((_, n) => `<button type="button" aria-label="Foto ${n + 1}"></button>`).join("")
+    ? foto.map((_, n) => `<button type="button" aria-label="${teks("foto")} ${n + 1}"></button>`).join("")
     : "";
   titik.querySelectorAll("button").forEach((b, n) => b.addEventListener("click", () => ke(n)));
   $("galeriKiri").hidden = $("galeriKanan").hidden = foto.length < 2;
 
-  // isi teks
-  const label = kartu.querySelector(".label");
-  $("modalLabel").innerHTML = label.innerHTML;
-  $("modalLabel").style.cssText = label.style.cssText;
+  $("modalLabel").innerHTML = labelHTML;
+  $("modalLabel").style.cssText = labelStyle;
+  $("modalLabel").hidden = !labelHTML;
   $("modalJudul").textContent = judul;
-  $("modalDeskripsi").textContent = kartu.querySelector(".proj-deskripsi").textContent;
+  $("modalDeskripsi").textContent = deskripsi;
 
-  // tampilkan
   fokusSebelum = document.activeElement;
   modal.hidden = false;
   document.body.style.overflow = "hidden";
-  ke(foto.length > 1 ? 1 : 0, false);       // langsung tampilkan foto kedua
+  ke(Math.min(mulai, Math.max(0, foto.length - 1)), false);
   perbaruiGaleri();
   requestAnimationFrame(() => modal.classList.add("buka"));
   modal.querySelector(".modal-tutup").focus();
 }
 
+function bukaProyek(kartu) {
+  const foto = kartu.dataset.foto ? kartu.dataset.foto.split(",") : [];
+  const label = kartu.querySelector(".label");
+  bukaDetail({
+    foto,
+    judul: kartu.querySelector("h3").textContent,
+    labelHTML: label.innerHTML,
+    labelStyle: label.style.cssText,
+    deskripsi: kartu.querySelector(".proj-deskripsi").textContent,
+    slotKelas: kartu.querySelector(".slot").classList[1],
+    mulai: 1                                  // langsung tampilkan foto kedua
+  });
+}
+
+// Tombol "Lihat sertifikat" di bagian Prestasi
+document.querySelectorAll(".tombol-sertifikat").forEach((tombol) => {
+  tombol.addEventListener("click", () => {
+    const en = bahasa === "en";
+    bukaDetail({
+      foto: [tombol.dataset.foto],
+      judul: en ? tombol.dataset.judulEn : tombol.dataset.judul,
+      deskripsi: en ? tombol.dataset.ketEn : tombol.dataset.ket,
+      lebar: true
+    });
+  });
+});
+
 function tutupProyek() {
   if (modal.hidden) return;
   modal.classList.remove("buka");
   document.body.style.overflow = "";
-  setTimeout(() => { modal.hidden = true; geser.innerHTML = ""; }, kurangiGerak.matches ? 0 : 280);
+  setTimeout(() => {
+    modal.hidden = true; geser.innerHTML = "";
+    modal.querySelector(".modal-kotak").classList.remove("lebar");
+  }, kurangiGerak.matches ? 0 : 280);
   if (fokusSebelum) fokusSebelum.focus();
 }
 
@@ -289,6 +329,125 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") ke(posisiFoto() + 1);
 });
 
+
+/* ---------- 10. Latar jalur sirkuit ----------
+   Digambar ulang menyesuaikan ukuran halaman.
+   Lapisan: jalur tepi (samar) + pulsa sinyal + jaringan tersembunyi yang
+   hanya terlihat di sekitar kursor. Semua di belakang konten & tidak bisa diklik. */
+const latar = $("latarSirkuit");
+const areaUtama = document.querySelector(".utama");
+
+function acak(benih) {               // angka acak yang selalu sama setiap dibuka
+  return () => {
+    benih |= 0; benih = (benih + 0x6D2B79F5) | 0;
+    let t = Math.imul(benih ^ (benih >>> 15), 1 | benih);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function gambarSirkuit() {
+  const W = areaUtama.clientWidth, H = areaUtama.scrollHeight;
+  const r = acak(7);
+  const tepi = [], titikTepi = [];
+  // jalur dari tepi kanan & kiri, bergantian setiap ±420 px
+  for (let y0 = 140, sisi = 1; y0 < H - 160; y0 += 420, sisi = -sisi) {
+    const n = 4 + Math.floor(r() * 3);
+    for (let k = 0; k < n; k++) {
+      let x = sisi > 0 ? W : 0, y = y0 + k * 34;
+      const a = 90 + k * 22 + r() * 60, b = 30, c = 50 + r() * 90;
+      let d = `M${x} ${y}`;
+      x -= sisi * a; d += `L${x} ${y}`;
+      x -= sisi * b; y += b; d += `L${x} ${y}`;
+      x -= sisi * c; d += `L${x} ${y}`;
+      tepi.push(d); titikTepi.push([x, y]);
+    }
+  }
+  // jaringan tersembunyi di seluruh halaman (muncul saat disinari kursor)
+  const G = 40, jumlah = Math.round((W * H) / 26000), tersembunyi = [], titikSembunyi = [];
+  for (let i = 0; i < jumlah; i++) {
+    let x = Math.floor(r() * (W / G)) * G, y = Math.floor(r() * (H / G)) * G;
+    let d = `M${x} ${y}`, mendatar = r() < 0.6;
+    const dx = r() < 0.5 ? -1 : 1, dy = r() < 0.5 ? -1 : 1;
+    for (let s = 0, n = 2 + Math.floor(r() * 3); s < n; s++) {
+      const L = (2 + Math.floor(r() * 5)) * G;
+      if (mendatar) x += dx * L; else y += dy * L;
+      d += `L${x} ${y}`;
+      x += dx * G; y += dy * G; d += `L${x} ${y}`;
+      mendatar = !mendatar;
+    }
+    tersembunyi.push(d); titikSembunyi.push([x, y]);
+  }
+
+  const atur = (svg, isi) => {
+    svg.setAttribute("width", W); svg.setAttribute("height", H);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("fill", "none"); svg.setAttribute("stroke-linejoin", "round");
+    svg.innerHTML = isi;
+  };
+  const jalur = (arr) => arr.map((d) => `<path d="${d}"/>`).join("");
+  const bulat = (arr, r0) => arr.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r0}"/>`).join("");
+  atur($("sirkuitDasar"), `<g stroke-width="1.5">${jalur(tepi)}</g><g stroke-width="1.5">${bulat(titikTepi, 4.5)}</g>`);
+  atur($("sirkuitPulsa"), jalur(tepi));
+  atur($("sirkuitTersembunyi"), `<g stroke-width="1.4">${jalur(tersembunyi)}${bulat(titikSembunyi, 4)}</g>`);
+  atur($("sirkuitTerang"), `<g stroke-width="1.8">${jalur(tepi)}</g>`);
+}
+
+let ukuranTerakhir = "";
+function cekUkuran() {
+  const u = areaUtama.clientWidth + "x" + areaUtama.scrollHeight;
+  if (u !== ukuranTerakhir) { ukuranTerakhir = u; gambarSirkuit(); }
+}
+window.addEventListener("resize", cekUkuran);
+window.addEventListener("load", cekUkuran);
+new ResizeObserver(cekUkuran).observe(areaUtama);
+
+// Senter mengikuti kursor (diperbarui paling banyak sekali per frame)
+let posisi = null, menunggu = false;
+areaUtama.addEventListener("pointermove", (e) => {
+  if (e.pointerType !== "mouse") return;
+  const b = areaUtama.getBoundingClientRect();
+  posisi = [e.clientX - b.left, e.clientY - b.top];
+  if (!menunggu) {
+    menunggu = true;
+    requestAnimationFrame(() => {
+      menunggu = false;
+      latar.style.setProperty("--mx", posisi[0] + "px");
+      latar.style.setProperty("--my", posisi[1] + "px");
+      latar.classList.add("aktif");
+    });
+  }
+}, { passive: true });
+areaUtama.addEventListener("pointerleave", () => latar.classList.remove("aktif"));
+
+/* ---------- 11. Bahasa ID / EN ----------
+   Teks Indonesia ada di HTML; terjemahan Inggris ada di atribut data-en.
+   Pilihan bahasa diingat untuk kunjungan berikutnya. */
+
+
+function terapkanBahasa(baru, simpan) {
+  bahasa = baru;
+  document.documentElement.lang = baru;
+  document.title = teks("judul");
+  document.querySelectorAll("[data-en]").forEach((el) => {
+    if (el.dataset.id === undefined) el.dataset.id = el.textContent;
+    el.textContent = baru === "en" ? el.dataset.en : el.dataset.id;
+  });
+  document.querySelectorAll("[data-en-aria]").forEach((el) => {
+    if (el.dataset.idAria === undefined) el.dataset.idAria = el.getAttribute("aria-label");
+    el.setAttribute("aria-label", baru === "en" ? el.dataset.enAria : el.dataset.idAria);
+  });
+  document.querySelectorAll(".pilih-bahasa button").forEach((b) =>
+    b.setAttribute("aria-pressed", b.dataset.lang === baru ? "true" : "false"));
+  perbaruiLabelTema();
+  gambar();
+  if (simpan) { try { localStorage.setItem("bahasa", baru); } catch (e) {} }
+}
+document.querySelectorAll(".pilih-bahasa button").forEach((b) =>
+  b.addEventListener("click", () => terapkanBahasa(b.dataset.lang, true)));
+
 /* ---------- Jalankan ---------- */
 $("tahun").textContent = new Date().getFullYear();
+terapkanBahasa(bahasa, false);
+cekUkuran();
 mulai();

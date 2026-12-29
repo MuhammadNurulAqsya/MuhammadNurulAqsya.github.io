@@ -677,6 +677,80 @@ input[type=range]::-moz-range-thumb {
   .galeri-panah { width: 38px; height: 38px; font-size: 24px; }
 }
 
+
+/* ==========================================================================
+   14. LATAR JALUR SIRKUIT + SENTER KURSOR
+   ========================================================================== */
+.latar-sirkuit { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: var(--a2); }
+.terang .latar-sirkuit { color: #1f56c8; }
+.latar-sirkuit svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.sirkuit-dasar { stroke: currentColor; stroke-opacity: .20; }
+.sirkuit-dasar circle { fill: var(--bg); stroke-opacity: .35; }
+.sirkuit-pulsa path { stroke: currentColor; stroke-opacity: .7; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 10 320; animation: alir 6s linear infinite; }
+.sirkuit-pulsa path:nth-child(3n)   { animation-duration: 8s; animation-delay: -3s; }
+.sirkuit-pulsa path:nth-child(3n+1) { animation-duration: 7s; animation-delay: -5s; }
+@keyframes alir { from { stroke-dashoffset: 330; } to { stroke-dashoffset: -330; } }
+
+/* "senter": hanya terlihat di sekitar kursor */
+.sirkuit-senter {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .45s !important;
+  -webkit-mask-image: radial-gradient(circle 230px at var(--mx, -500px) var(--my, -500px), #000 0%, rgba(0,0,0,.45) 50%, transparent 100%);
+          mask-image: radial-gradient(circle 230px at var(--mx, -500px) var(--my, -500px), #000 0%, rgba(0,0,0,.45) 50%, transparent 100%);
+}
+.sirkuit-tersembunyi { stroke: currentColor; stroke-opacity: .30; }
+.sirkuit-tersembunyi circle { fill: var(--bg); stroke-opacity: .5; }
+.sirkuit-terang { stroke: currentColor; stroke-opacity: .75; }
+.senter-cahaya {
+  position: absolute; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(95,155,255,.13), rgba(95,155,255,0));
+  transform: translate(var(--mx, -500px), var(--my, -500px)); opacity: 0; transition: opacity .45s !important;
+}
+.latar-sirkuit.aktif .sirkuit-senter, .latar-sirkuit.aktif .senter-cahaya { opacity: 1; }
+/* bagian berisi konten tampil di atas latar */
+.utama > section { z-index: 1; }
+/* di layar sentuh tidak ada kursor: senter dimatikan */
+@media (hover: none) { .sirkuit-senter, .senter-cahaya { display: none; } }
+
+/* ---------- Tombol bahasa ---------- */
+.pilih-bahasa { display: flex; gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.pilih-bahasa button {
+  min-width: 44px; height: 38px; padding: 0 8px; border: none; border-radius: 10px; cursor: pointer;
+  font-family: Poppins, sans-serif; font-weight: 600; font-size: 14px; color: var(--ink); background: transparent;
+}
+.pilih-bahasa button[aria-pressed="true"] { color: var(--bi); background: linear-gradient(100deg, var(--b1), var(--b2)); }
+.pilih-bahasa button:focus-visible { outline: 3px solid var(--a2); outline-offset: 2px; }
+
+/* ---------- Prestasi & sertifikat ---------- */
+.peringkat-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.lencana {
+  font-family: Poppins, sans-serif; font-weight: 600; font-size: 13px; color: var(--bi);
+  background: linear-gradient(100deg, var(--b1), var(--b2)); border-radius: 99px; padding: 5px 12px;
+}
+.prestasi-teks { font-size: 16px; }
+.tombol-sertifikat {
+  margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 46px; padding: 0 20px; border-radius: 14px; cursor: pointer;
+  border: 1.5px solid var(--a2); background: transparent; color: var(--a2);
+  font-family: Poppins, sans-serif; font-weight: 500; font-size: 15px;
+}
+.tombol-sertifikat:hover { background: var(--a2); color: var(--bi); }
+
+/* jendela detail versi lebar (untuk sertifikat) */
+.modal-kotak.lebar { width: min(940px, 100%); grid-template-columns: 1fr; }
+.modal-kotak.lebar .galeri { background: #eef1f6; }
+.modal-kotak.lebar .galeri-geser > img { height: min(60vh, 540px); padding: 28px 28px 12px; box-sizing: border-box; }
+.modal-kotak.lebar .modal-isi { padding: 18px 32px 28px; justify-content: flex-start; gap: 6px; }
+.modal-kotak.lebar .modal-isi h3 { font-size: 24px; padding-right: 0; }
+.modal-kotak.lebar .modal-isi p { font-size: 16px; }
+@media (max-width: 760px) {
+  .modal-kotak.lebar .galeri-geser > img { height: auto; max-height: 52vh; padding: 16px; }
+  .modal-kotak.lebar .modal-isi { padding: 16px 20px 28px; }
+}
+@media (max-width: 480px) {
+  .pilih-bahasa button { min-width: 38px; height: 36px; font-size: 13px; }
+  .tombol-nav { display: none; }   /* di HP sempit, tombol "Hubungi saya" disembunyikan (menu tetap ada) */
+}
+
 /* ---------- 10. Kontak (footer) ---------- */
 .kontak { position: relative; overflow: hidden; color: var(--kt); background: var(--k); }
 .tepi-sobek { position: absolute; z-index: 1; left: 0; top: -1px; width: 100%; height: 60px; }
@@ -750,6 +824,7 @@ input[type=range]::-moz-range-thumb {
 }
 
 /* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) { .sirkuit-pulsa { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }

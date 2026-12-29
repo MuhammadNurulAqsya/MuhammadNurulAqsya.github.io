@@ -22,3 +22,10 @@ buka index.html lalu cari kartunya dan isi data-foto="" seperti proyek lain, mis
   data-foto="assets/proyek/konveyor-1.jpg,assets/proyek/konveyor-2.jpg"
 Lalu tambahkan juga baris <img ...> di dalam kotak slot-nya (contoh: lihat kartu Humanoid).
 Atau kirim saja fotonya ke Claude untuk dipasangkan.
+
+
+=== TAMBAHAN (versi 6) ===
+sertifikat/juara-2.jpg, juara-3.jpg : foto sertifikat, muncul saat tombol "Lihat sertifikat" ditekan.
+favicon.ico, favicon-32.png, favicon-192.png, apple-touch-icon.png : ikon tab browser "MNA".
+og-image.jpg (1200x630) : gambar pratinjau saat link web dibagikan di WhatsApp/LinkedIn.
+  Kalau mau ganti, buat gambar baru dengan ukuran sama dan nama file sama.
