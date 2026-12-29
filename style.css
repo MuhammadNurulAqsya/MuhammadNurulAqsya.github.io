@@ -513,16 +513,6 @@ input[type=range]::-moz-range-thumb {
 .proj .label { font-size: 13px; }
 .proj .label span { padding: 4px 12px; }
 
-/* proyek unggulan memanjang 2 kolom di layar lebar */
-@media (min-width: 1180px) {
-  .grid-proyek { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .proj.unggulan { grid-column: span 2; flex-direction: row; align-items: stretch; padding: 14px; }
-  .unggulan .bingkai { flex: 1.25; }
-  .unggulan .slot { aspect-ratio: auto; height: 100%; min-height: 340px; }
-  .unggulan .proj-isi { flex: 1; justify-content: center; padding: 18px 20px 18px 8px; gap: 14px; }
-  .unggulan h3 { font-size: 32px; line-height: 1.15; }
-  .unggulan .proj-teks { font-size: 17px; }
-}
 
 /* ---------- Prestasi ---------- */
 .kartu-prestasi { padding: 30px 32px; gap: 12px; }
@@ -571,6 +561,121 @@ input[type=range]::-moz-range-thumb {
 
 /* ---------- Kontak ---------- */
 .kontak-teks { font-size: 19px; max-width: 38em; margin-top: -16px; opacity: .85; }
+
+
+/* ==========================================================================
+   13. KARTU PROYEK RINGKAS + JENDELA DETAIL
+   ========================================================================== */
+/* 2 kolom di HP & tablet, 4 kolom di laptop (8 proyek = 2 baris rapi) */
+.grid-proyek { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (min-width: 1100px) { .grid-proyek { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.proj { cursor: pointer; gap: 16px; padding: 12px 12px 20px; border-radius: 26px; transition: transform .3s cubic-bezier(.2,.8,.2,1) !important; }
+.proj:hover { transform: translateY(-4px); }
+.proj:focus-visible { outline: 3px solid var(--a2); outline-offset: 4px; }
+.proj .bingkai { position: relative; border-radius: 18px; }
+.proj .slot { aspect-ratio: 4 / 5; }
+.proj-isi { gap: 10px; padding: 0 8px; }
+.proj h3 { font-size: 20px; line-height: 1.25; }
+.lihat-detail {
+  margin-top: auto; padding-top: 4px;
+  font-family: Poppins, sans-serif; font-weight: 500; font-size: 14px; color: var(--a2);
+}
+.lihat-detail span { display: inline-block; transition: transform .25s !important; }
+.proj:hover .lihat-detail span { transform: translateX(4px); }
+.badge-foto {
+  position: absolute; right: 10px; top: 10px; z-index: 1;
+  font-family: Poppins, sans-serif; font-weight: 500; font-size: 12px;
+  padding: 4px 10px; border-radius: 99px; color: #fff;
+  background: rgba(10, 12, 18, .55); backdrop-filter: blur(6px);
+}
+
+@media (max-width: 640px) {
+  .grid-proyek { gap: 12px; }
+  .proj { gap: 10px; padding: 7px 7px 14px; border-radius: 18px; }
+  .proj .bingkai { border-radius: 12px; }
+  .proj-isi { gap: 6px; padding: 0 4px; }
+  .proj h3 { font-size: 15px; line-height: 1.3; }
+  .proj .label { font-size: 11px; gap: 4px; }
+  .proj .label span { padding: 2px 8px; border-width: 1px; }
+  .proj .label span + span { display: none; }   /* di HP cukup 1 label */
+  .lihat-detail { font-size: 12.5px; }
+  .badge-foto { font-size: 10.5px; padding: 3px 8px; right: 6px; top: 6px; }
+  .slot > span { font-size: 12px; }
+}
+
+/* ---------- Jendela detail ---------- */
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; }
+.modal[hidden] { display: none; }
+.modal-latar {
+  position: absolute; inset: 0; background: rgba(8, 10, 16, .62);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .3s !important;
+}
+.modal-kotak {
+  position: relative; width: min(1000px, 100%); max-height: calc(100vh - 48px);
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  background: var(--card); color: var(--body);
+  border: 1px solid var(--line); border-radius: 28px; overflow: hidden;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .6);
+  opacity: 0; transform: translateY(24px) scale(.98);
+  transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1) !important;
+}
+.modal.buka .modal-latar { opacity: 1; }
+.modal.buka .modal-kotak { opacity: 1; transform: none; }
+
+.modal-tutup {
+  position: absolute; right: 14px; top: 14px; z-index: 3;
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+}
+.modal-tutup:hover { border-color: var(--a2); color: var(--a2); }
+
+.galeri { position: relative; background: #0d0f14; min-width: 0; }
+.galeri-geser {
+  display: flex; height: 100%; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+}
+.galeri-geser::-webkit-scrollbar { display: none; }
+.galeri-geser > * { flex: 0 0 100%; scroll-snap-align: start; }
+.galeri-geser > img, .galeri-geser > .slot { width: 100%; height: min(76vh, 620px); }
+.galeri-geser > img { object-fit: contain; display: block; }
+.galeri-geser .slot { aspect-ratio: auto; }
+
+.galeri-panah {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+  font-size: 28px; line-height: 1; color: #14161c; background: rgba(255, 255, 255, .88);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .5);
+}
+.galeri-panah.kiri { left: 14px; }
+.galeri-panah.kanan { right: 14px; }
+.galeri-panah:disabled { opacity: .35; cursor: default; }
+.galeri-titik { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; }
+.galeri-titik button {
+  width: 9px; height: 9px; padding: 0; border-radius: 99px; border: none; cursor: pointer;
+  background: rgba(255, 255, 255, .5); transition: width .25s, background .25s !important;
+}
+.galeri-titik button[aria-current="true"] { width: 26px; background: #fff; }
+
+.modal-isi { padding: 56px 36px 36px; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.modal-isi h3 { margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.2; color: var(--ink); }
+.modal-isi p { font-size: 17px; line-height: 1.75; }
+.modal-isi .label { font-size: 14px; }
+
+@media (max-width: 760px) {
+  /* di HP muncul dari bawah seperti lembar */
+  .modal { place-items: end center; padding: 0; }
+  .modal-kotak {
+    grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto;
+    border-radius: 24px 24px 0 0; border-bottom: none; transform: translateY(40px);
+  }
+  .galeri-geser > img, .galeri-geser > .slot { height: 52vh; }
+  .modal-isi { padding: 22px 22px 32px; justify-content: flex-start; }
+  .modal-isi h3 { font-size: 23px; }
+  .modal-isi p { font-size: 16px; }
+  .galeri-panah { width: 38px; height: 38px; font-size: 24px; }
+}
 
 /* ---------- 10. Kontak (footer) ---------- */
 .kontak { position: relative; overflow: hidden; color: var(--kt); background: var(--k); }

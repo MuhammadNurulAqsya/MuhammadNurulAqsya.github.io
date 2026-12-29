@@ -19,7 +19,7 @@
   </script>
 
   <!-- ?v=... memaksa browser mengambil file terbaru. Naikkan angkanya setiap kali style.css diubah. -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="halaman">
@@ -204,7 +204,7 @@
             <div class="kertas kt1">
               <div class="slot slot-biru" style="aspect-ratio: 3 / 4.6">
                 <span>Foto kegiatan 1</span>
-                <img src="assets/kegiatan-1.jpg" alt="Foto kegiatan 1" onerror="this.remove()">
+                <img src="assets/kegiatan-1.jpg" alt="Serah terima jabatan Sekretaris Jenderal HIMATRIK" style="object-position: 50% 45%" onerror="this.remove()">
               </div>
             </div>
           </div>
@@ -212,7 +212,7 @@
             <div class="kertas kt2">
               <div class="slot slot-abu" style="aspect-ratio: 3 / 3.9">
                 <span>Foto kegiatan 2</span>
-                <img src="assets/kegiatan-2.jpg" alt="Foto kegiatan 2" onerror="this.remove()">
+                <img src="assets/kegiatan-2.jpg" alt="Menyampaikan presentasi di depan forum" style="object-position: 55% 40%" onerror="this.remove()">
               </div>
             </div>
           </div>
@@ -284,120 +284,146 @@
     <section id="proyek" class="proyek">
       <div class="kepala-bagian">
         <h2 class="judul-besar" data-muncul>Proyek pilihan</h2>
-        <p class="intro-bagian" data-muncul>Dari laboratorium hingga arena kompetisi: delapan proyek yang menunjukkan bagaimana konsep di atas kertas saya wujudkan menjadi sistem yang benar-benar bekerja.</p>
+        <p class="intro-bagian" data-muncul>Dari laboratorium hingga arena kompetisi: delapan proyek yang menunjukkan bagaimana konsep di atas kertas saya wujudkan menjadi sistem yang benar-benar bekerja. Pilih proyek untuk melihat detailnya.</p>
       </div>
       <div class="grid-proyek">
-        <!-- Proyek 1. Foto: assets/proyek/humanoid.jpg -->
-        <article class="proj unggulan" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
+        <!-- Proyek 1. Foto: assets/proyek/humanoid-1.jpg & humanoid-2.jpg -->
+        <article class="proj" data-muncul role="button" tabindex="0" aria-haspopup="dialog"
+                 data-foto="assets/proyek/humanoid-1.jpg,assets/proyek/humanoid-2.jpg" style="--g: #2f6be0; --tepi: var(--a1)">
           <div class="bingkai">
             <div class="slot slot-biru">
-              <span>Foto Humanoid Soccer Robot</span>
-              <img src="assets/proyek/humanoid.jpg" alt="Humanoid Soccer Robot" onerror="this.remove()">
+              <span>Foto menyusul</span>
+              <img src="assets/proyek/humanoid-1.jpg" alt="Humanoid Soccer Robot" loading="lazy" style="object-position: 50% 45%" onerror="this.remove()">
             </div>
+            <span class="badge-foto">2 foto</span>
           </div>
           <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a2)"><span>Robotika</span><span>GMRT</span></div>
             <h3>Humanoid Soccer Robot</h3>
-            <p class="proj-teks">Robot humanoid otonom untuk kompetisi sepak bola. Elektronika, sensor, aktuator, dan program dirangkai menjadi satu sistem utuh sehingga robot mampu berjalan, membaca situasi permainan, dan mengeksekusi aksi tanpa kendali manusia.</p>
+            <span class="lihat-detail">Lihat detail <span aria-hidden="true">→</span></span>
           </div>
+          <!-- Deskripsi: hanya tampil di jendela detail saat kartu dipencet -->
+          <p class="proj-deskripsi" hidden>Robot humanoid otonom untuk kompetisi sepak bola. Elektronika, sensor, aktuator, dan program dirangkai menjadi satu sistem utuh sehingga robot mampu berjalan, membaca situasi permainan, dan mengeksekusi aksi tanpa kendali manusia.</p>
         </article>
-        <!-- Proyek 2. Foto: assets/proyek/tissue.jpg -->
-        <article class="proj" data-muncul style="--g: #474c58; --tepi: var(--a3)">
+        <!-- Proyek 2. Foto: assets/proyek/tissue-1.jpg & tissue-2.jpg -->
+        <article class="proj" data-muncul role="button" tabindex="0" aria-haspopup="dialog"
+                 data-foto="assets/proyek/tissue-1.jpg,assets/proyek/tissue-2.jpg" style="--g: #474c58; --tepi: var(--a3)">
           <div class="bingkai">
             <div class="slot slot-abu">
-              <span>Foto Otomasi Tissue Processing</span>
-              <img src="assets/proyek/tissue.jpg" alt="Otomasi Tissue Processing" onerror="this.remove()">
+              <span>Foto menyusul</span>
+              <img src="assets/proyek/tissue-1.jpg" alt="Otomasi Tissue Processing" loading="lazy" style="object-position: 50% 40%" onerror="this.remove()">
             </div>
+            <span class="badge-foto">2 foto</span>
           </div>
           <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a4)"><span>Otomasi</span><span>PLC &amp; HMI</span></div>
             <h3>Otomasi Tissue Processing</h3>
-            <p class="proj-teks">Mengotomatiskan preparasi sampel jaringan laboratorium dari tahap awal hingga siap diperiksa di mikroskop. Logika PLC (CX-Programmer) mengatur urutan proses, sementara antarmuka HMI menampilkan status sistem secara real-time.</p>
+            <span class="lihat-detail">Lihat detail <span aria-hidden="true">→</span></span>
           </div>
+          <!-- Deskripsi: hanya tampil di jendela detail saat kartu dipencet -->
+          <p class="proj-deskripsi" hidden>Mengotomatiskan preparasi sampel jaringan laboratorium dari tahap awal hingga siap diperiksa di mikroskop. Logika PLC (CX-Programmer) mengatur urutan proses, sementara antarmuka HMI menampilkan status sistem secara real-time.</p>
         </article>
-        <!-- Proyek 3. Foto: assets/proyek/konveyor.jpg -->
-        <article class="proj" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
+        <!-- Proyek 3. Foto: assets/proyek/konveyor-1.jpg & konveyor-2.jpg -->
+        <article class="proj" data-muncul role="button" tabindex="0" aria-haspopup="dialog"
+                 data-foto="" style="--g: #2f6be0; --tepi: var(--a1)">
           <div class="bingkai">
             <div class="slot slot-biru">
-              <span>Foto Sistem Konveyor Otomatis</span>
-              <img src="assets/proyek/konveyor.jpg" alt="Sistem Konveyor Otomatis" onerror="this.remove()">
+              <span>Foto menyusul</span>
             </div>
           </div>
           <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a2)"><span>Otomasi</span><span>PLC</span></div>
             <h3>Sistem Konveyor Otomatis</h3>
-            <p class="proj-teks">Konveyor yang bekerja mandiri: PLC membaca sinyal sensor dan menggerakkan motor pada waktu yang tepat, sehingga perpindahan objek berlangsung efisien tanpa campur tangan operator.</p>
+            <span class="lihat-detail">Lihat detail <span aria-hidden="true">→</span></span>
           </div>
+          <!-- Deskripsi: hanya tampil di jendela detail saat kartu dipencet -->
+          <p class="proj-deskripsi" hidden>Konveyor yang bekerja mandiri: PLC membaca sinyal sensor dan menggerakkan motor pada waktu yang tepat, sehingga perpindahan objek berlangsung efisien tanpa campur tangan operator.</p>
         </article>
-        <!-- Proyek 4. Foto: assets/proyek/line-follower.jpg -->
-        <article class="proj" data-muncul style="--g: #474c58; --tepi: var(--a3)">
+        <!-- Proyek 4. Foto: assets/proyek/line-follower-1.jpg & line-follower-2.jpg -->
+        <article class="proj" data-muncul role="button" tabindex="0" aria-haspopup="dialog"
+                 data-foto="assets/proyek/line-follower-1.jpg,assets/proyek/line-follower-2.jpg" style="--g: #474c58; --tepi: var(--a3)">
           <div class="bingkai">
             <div class="slot slot-abu">
-              <span>Foto Line Follower Dual-Mode PID</span>
-              <img src="assets/proyek/line-follower.jpg" alt="Line Follower Dual-Mode PID" onerror="this.remove()">
+              <span>Foto menyusul</span>
+              <img src="assets/proyek/line-follower-1.jpg" alt="Line Follower Dual-Mode PID" loading="lazy" style="object-position: 40% 80%" onerror="this.remove()">
             </div>
+            <span class="badge-foto">2 foto</span>
           </div>
           <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a4)"><span>Robotika</span><span>Kendali PID</span></div>
             <h3>Line Follower Dual-Mode PID</h3>
-            <p class="proj-teks">Satu robot, dua pendekatan kendali. Mode PID analog dan digital dirancang dan dibandingkan untuk menghasilkan pelacakan jalur yang stabil, presisi, dan responsif.</p>
+            <span class="lihat-detail">Lihat detail <span aria-hidden="true">→</span></span>
           </div>
+          <!-- Deskripsi: hanya tampil di jendela detail saat kartu dipencet -->
+          <p class="proj-deskripsi" hidden>Satu robot, dua pendekatan kendali. Mode PID analog dan digital dirancang dan dibandingkan untuk menghasilkan pelacakan jalur yang stabil, presisi, dan responsif.</p>
         </article>
-        <!-- Proyek 5. Foto: assets/proyek/servo-pid.jpg -->
-        <article class="proj" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
+        <!-- Proyek 5. Foto: assets/proyek/servo-pid-1.jpg & servo-pid-2.jpg -->
+        <article class="proj" data-muncul role="button" tabindex="0" aria-haspopup="dialog"
+                 data-foto="" style="--g: #2f6be0; --tepi: var(--a1)">
           <div class="bingkai">
             <div class="slot slot-biru">
-              <span>Foto Kendali Posisi Servo dengan PID Analog</span>
-              <img src="assets/proyek/servo-pid.jpg" alt="Kendali Posisi Servo dengan PID Analog" onerror="this.remove()">
+              <span>Foto menyusul</span>
             </div>
           </div>
           <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a2)"><span>Sistem Kendali</span><span>Analog</span></div>
             <h3>Kendali Posisi Servo dengan PID Analog</h3>
-            <p class="proj-teks">Kontroler PID yang dibangun sepenuhnya dari rangkaian analog. Umpan balik galat diolah secara kontinu agar posisi motor servo mencapai target dengan gerak yang stabil dan responsif.</p>
+            <span class="lihat-detail">Lihat detail <span aria-hidden="true">→</span></span>
           </div>
+          <!-- Deskripsi: hanya tampil di jendela detail saat kartu dipencet -->
+          <p class="proj-deskripsi" hidden>Kontroler PID yang dibangun sepenuhnya dari rangkaian analog. Umpan balik galat diolah secara kontinu agar posisi motor servo mencapai target dengan gerak yang stabil dan responsif.</p>
         </article>
-        <!-- Proyek 6. Foto: assets/proyek/tanah.jpg -->
-        <article class="proj" data-muncul style="--g: #474c58; --tepi: var(--a3)">
+        <!-- Proyek 6. Foto: assets/proyek/tanah-1.jpg & tanah-2.jpg -->
+        <article class="proj" data-muncul role="button" tabindex="0" aria-haspopup="dialog"
+                 data-foto="assets/proyek/tanah-1.jpg,assets/proyek/tanah-2.jpg" style="--g: #474c58; --tepi: var(--a3)">
           <div class="bingkai">
             <div class="slot slot-abu">
-              <span>Foto Monitoring Kualitas Tanah 7 Parameter</span>
-              <img src="assets/proyek/tanah.jpg" alt="Monitoring Kualitas Tanah 7 Parameter" onerror="this.remove()">
+              <span>Foto menyusul</span>
+              <img src="assets/proyek/tanah-1.jpg" alt="Monitoring Kualitas Tanah 7 Parameter" loading="lazy" style="object-position: 50% 75%" onerror="this.remove()">
             </div>
+            <span class="badge-foto">2 foto</span>
           </div>
           <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a4)"><span>Instrumentasi</span><span>7 parameter</span></div>
             <h3>Monitoring Kualitas Tanah 7 Parameter</h3>
-            <p class="proj-teks">Satu alat untuk membaca tujuh parameter kualitas tanah secara real-time, memberikan gambaran cepat tentang kondisi dan tingkat kesuburan lahan langsung di lapangan.</p>
+            <span class="lihat-detail">Lihat detail <span aria-hidden="true">→</span></span>
           </div>
+          <!-- Deskripsi: hanya tampil di jendela detail saat kartu dipencet -->
+          <p class="proj-deskripsi" hidden>Satu alat untuk membaca tujuh parameter kualitas tanah secara real-time, memberikan gambaran cepat tentang kondisi dan tingkat kesuburan lahan langsung di lapangan.</p>
         </article>
-        <!-- Proyek 7. Foto: assets/proyek/spo2.jpg -->
-        <article class="proj" data-muncul style="--g: #2f6be0; --tepi: var(--a1)">
+        <!-- Proyek 7. Foto: assets/proyek/spo2-1.jpg & spo2-2.jpg -->
+        <article class="proj" data-muncul role="button" tabindex="0" aria-haspopup="dialog"
+                 data-foto="assets/proyek/spo2-1.jpg,assets/proyek/spo2-2.jpg" style="--g: #2f6be0; --tepi: var(--a1)">
           <div class="bingkai">
             <div class="slot slot-biru">
-              <span>Foto Monitoring Detak Jantung &amp; SpO₂</span>
-              <img src="assets/proyek/spo2.jpg" alt="Monitoring Detak Jantung &amp; SpO₂" onerror="this.remove()">
+              <span>Foto menyusul</span>
+              <img src="assets/proyek/spo2-1.jpg" alt="Monitoring Detak Jantung &amp; SpO₂" loading="lazy" style="object-position: 62% 50%" onerror="this.remove()">
             </div>
+            <span class="badge-foto">2 foto</span>
           </div>
           <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a2)"><span>Instrumentasi</span><span>MAX30100</span></div>
             <h3>Monitoring Detak Jantung &amp; SpO₂</h3>
-            <p class="proj-teks">Perangkat berbasis mikrokontroler dan sensor MAX30100 yang memantau detak jantung serta saturasi oksigen darah secara real-time dalam bentuk yang ringkas.</p>
+            <span class="lihat-detail">Lihat detail <span aria-hidden="true">→</span></span>
           </div>
+          <!-- Deskripsi: hanya tampil di jendela detail saat kartu dipencet -->
+          <p class="proj-deskripsi" hidden>Perangkat berbasis mikrokontroler dan sensor MAX30100 yang memantau detak jantung serta saturasi oksigen darah secara real-time dalam bentuk yang ringkas.</p>
         </article>
-        <!-- Proyek 8. Foto: assets/proyek/smart-home.jpg -->
-        <article class="proj" data-muncul style="--g: #474c58; --tepi: var(--a3)">
+        <!-- Proyek 8. Foto: assets/proyek/smart-home-1.jpg & smart-home-2.jpg -->
+        <article class="proj" data-muncul role="button" tabindex="0" aria-haspopup="dialog"
+                 data-foto="" style="--g: #474c58; --tepi: var(--a3)">
           <div class="bingkai">
             <div class="slot slot-abu">
-              <span>Foto Smart Home Monitoring System</span>
-              <img src="assets/proyek/smart-home.jpg" alt="Smart Home Monitoring System" onerror="this.remove()">
+              <span>Foto menyusul</span>
             </div>
           </div>
           <div class="proj-isi">
             <div class="label" style="--warna-label: var(--a4)"><span>IoT</span><span>Mikrokontroler</span></div>
             <h3>Smart Home Monitoring System</h3>
-            <p class="proj-teks">Sistem pemantauan rumah berbasis IoT yang merekam kondisi lingkungan melalui sensor dan menyajikan datanya secara real-time, sehingga penghuni dapat memantau rumah dari mana saja.</p>
+            <span class="lihat-detail">Lihat detail <span aria-hidden="true">→</span></span>
           </div>
+          <!-- Deskripsi: hanya tampil di jendela detail saat kartu dipencet -->
+          <p class="proj-deskripsi" hidden>Sistem pemantauan rumah berbasis IoT yang merekam kondisi lingkungan melalui sensor dan menyajikan datanya secara real-time, sehingga penghuni dapat memantau rumah dari mana saja.</p>
         </article>
       </div>
     </section>
@@ -534,6 +560,29 @@
   </main>
 
   <!-- ============================================================
+       JENDELA DETAIL PROYEK (muncul saat kartu proyek dipencet)
+       ============================================================ -->
+  <div id="modalProyek" class="modal" hidden>
+    <div class="modal-latar" data-tutup></div>
+    <div class="modal-kotak" role="dialog" aria-modal="true" aria-labelledby="modalJudul">
+      <button type="button" class="modal-tutup" data-tutup aria-label="Tutup detail proyek">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="galeri">
+        <div class="galeri-geser" id="galeriGeser"></div>
+        <button type="button" class="galeri-panah kiri" id="galeriKiri" aria-label="Foto sebelumnya">‹</button>
+        <button type="button" class="galeri-panah kanan" id="galeriKanan" aria-label="Foto berikutnya">›</button>
+        <div class="galeri-titik" id="galeriTitik"></div>
+      </div>
+      <div class="modal-isi">
+        <div class="label" id="modalLabel"></div>
+        <h3 id="modalJudul"></h3>
+        <p id="modalDeskripsi"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
        KONTAK (FOOTER)
        ============================================================ -->
   <footer id="kontak" class="kontak">
@@ -584,6 +633,6 @@
   </footer>
 
 </div>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

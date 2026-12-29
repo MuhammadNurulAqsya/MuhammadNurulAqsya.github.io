@@ -1,19 +1,24 @@
 FOTO YANG DIPAKAI WEB INI
 -------------------------
-assets/potret.webp                 -> potret HD (sudah ada)
-assets/kegiatan-1.jpg              -> foto kegiatan 1 (bagian Keahlian, tegak)
-assets/kegiatan-2.jpg              -> foto kegiatan 2 (bagian Keahlian, agak tegak)
+assets/potret.webp        -> potret HD
+assets/kegiatan-1.jpg     -> foto kegiatan 1 (bagian Keahlian)
+assets/kegiatan-2.jpg     -> foto kegiatan 2 (bagian Keahlian)
 
-Foto proyek (rasio 5:4, misal 1000x800 px), taruh di assets/proyek/ :
-  humanoid.jpg       -> Humanoid Soccer Robot
-  tissue.jpg         -> Otomasi Tissue Processing
-  konveyor.jpg       -> Sistem Konveyor Otomatis
-  line-follower.jpg  -> Line Follower Dual-Mode PID
-  servo-pid.jpg      -> Kendali Posisi Servo dengan PID Analog
-  tanah.jpg          -> Monitoring Kualitas Tanah 7 Parameter
-  spo2.jpg           -> Monitoring Detak Jantung & SpO2
-  smart-home.jpg     -> Smart Home Monitoring System
+Foto proyek ada di assets/proyek/. Setiap proyek punya 2 foto:
+  -1.jpg = foto di kartu
+  -2.jpg = foto yang langsung muncul saat kartu dipencet
 
-Nama file harus sama persis (huruf kecil semua).
-Kalau fotonya belum ada, kotak biru/abu-abu bertulisan akan tampil sebagai pengganti.
-Kompres foto di squoosh.app supaya tiap foto di bawah 300 KB.
+  humanoid-1.jpg      humanoid-2.jpg       (sudah ada)
+  tissue-1.jpg        tissue-2.jpg         (sudah ada)
+  line-follower-1.jpg line-follower-2.jpg  (sudah ada)
+  tanah-1.jpg         tanah-2.jpg          (sudah ada)
+  spo2-1.jpg          spo2-2.jpg           (sudah ada)
+  konveyor-1.jpg      konveyor-2.jpg       (BELUM ADA)
+  servo-pid-1.jpg     servo-pid-2.jpg      (BELUM ADA)
+  smart-home-1.jpg    smart-home-2.jpg     (BELUM ADA)
+
+Untuk proyek yang belum ada fotonya, selain menaruh file foto di folder ini,
+buka index.html lalu cari kartunya dan isi data-foto="" seperti proyek lain, misalnya:
+  data-foto="assets/proyek/konveyor-1.jpg,assets/proyek/konveyor-2.jpg"
+Lalu tambahkan juga baris <img ...> di dalam kotak slot-nya (contoh: lihat kartu Humanoid).
+Atau kirim saja fotonya ke Claude untuk dipasangkan.

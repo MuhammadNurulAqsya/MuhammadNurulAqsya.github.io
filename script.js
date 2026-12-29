@@ -209,6 +209,86 @@ for (let i = 1; i <= 407; i++) {
 }
 document.querySelectorAll(".kurva-redam").forEach((p) => p.setAttribute("d", redam + "H1440"));
 
+
+/* ---------- 9. Jendela detail proyek ----------
+   Kartu hanya menampilkan foto pertama & judul.
+   Saat dipencet: muncul galeri 2 foto (dibuka di foto kedua) + deskripsi. */
+const modal = $("modalProyek");
+const geser = $("galeriGeser");
+const titik = $("galeriTitik");
+let fokusSebelum = null;
+let jumlahFoto = 0;
+
+function posisiFoto() {
+  return geser.clientWidth ? Math.round(geser.scrollLeft / geser.clientWidth) : 0;
+}
+function ke(index, halus = true) {
+  geser.scrollTo({ left: index * geser.clientWidth, behavior: halus ? "smooth" : "auto" });
+}
+function perbaruiGaleri() {
+  const i = posisiFoto();
+  titik.querySelectorAll("button").forEach((b, n) => b.setAttribute("aria-current", n === i ? "true" : "false"));
+  $("galeriKiri").disabled = i <= 0;
+  $("galeriKanan").disabled = i >= jumlahFoto - 1;
+}
+
+function bukaProyek(kartu) {
+  const foto = kartu.dataset.foto ? kartu.dataset.foto.split(",") : [];
+  const judul = kartu.querySelector("h3").textContent;
+  jumlahFoto = foto.length;
+
+  // isi galeri
+  geser.innerHTML = foto.length
+    ? foto.map((src, n) => `<img src="${src}" alt="${judul} (foto ${n + 1})">`).join("")
+    : `<div class="slot ${kartu.querySelector(".slot").classList[1]}"><span>Foto menyusul</span></div>`;
+  titik.innerHTML = foto.length > 1
+    ? foto.map((_, n) => `<button type="button" aria-label="Foto ${n + 1}"></button>`).join("")
+    : "";
+  titik.querySelectorAll("button").forEach((b, n) => b.addEventListener("click", () => ke(n)));
+  $("galeriKiri").hidden = $("galeriKanan").hidden = foto.length < 2;
+
+  // isi teks
+  const label = kartu.querySelector(".label");
+  $("modalLabel").innerHTML = label.innerHTML;
+  $("modalLabel").style.cssText = label.style.cssText;
+  $("modalJudul").textContent = judul;
+  $("modalDeskripsi").textContent = kartu.querySelector(".proj-deskripsi").textContent;
+
+  // tampilkan
+  fokusSebelum = document.activeElement;
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  ke(foto.length > 1 ? 1 : 0, false);       // langsung tampilkan foto kedua
+  perbaruiGaleri();
+  requestAnimationFrame(() => modal.classList.add("buka"));
+  modal.querySelector(".modal-tutup").focus();
+}
+
+function tutupProyek() {
+  if (modal.hidden) return;
+  modal.classList.remove("buka");
+  document.body.style.overflow = "";
+  setTimeout(() => { modal.hidden = true; geser.innerHTML = ""; }, kurangiGerak.matches ? 0 : 280);
+  if (fokusSebelum) fokusSebelum.focus();
+}
+
+document.querySelectorAll(".proj").forEach((kartu) => {
+  kartu.addEventListener("click", () => bukaProyek(kartu));
+  kartu.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bukaProyek(kartu); }
+  });
+});
+modal.querySelectorAll("[data-tutup]").forEach((el) => el.addEventListener("click", tutupProyek));
+$("galeriKiri").addEventListener("click", () => ke(posisiFoto() - 1));
+$("galeriKanan").addEventListener("click", () => ke(posisiFoto() + 1));
+geser.addEventListener("scroll", perbaruiGaleri, { passive: true });
+document.addEventListener("keydown", (e) => {
+  if (modal.hidden) return;
+  if (e.key === "Escape") tutupProyek();
+  if (e.key === "ArrowLeft") ke(posisiFoto() - 1);
+  if (e.key === "ArrowRight") ke(posisiFoto() + 1);
+});
+
 /* ---------- Jalankan ---------- */
 $("tahun").textContent = new Date().getFullYear();
 mulai();
